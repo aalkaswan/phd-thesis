@@ -14,6 +14,116 @@
 
 \input{abbreviations}
 
+% Imports
+% \usepackage[nameinlink]{cleveref}
+
+% extending
+\usepackage{minted}
+\definecolor{codegreen}{rgb}{0.0, 0.5, 0.0}
+\setminted[C]{%
+    linenos=false,
+    autogobble=true,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize
+}
+% \usepackage{graphicx}
+\usepackage{subcaption}
+\newcommand{\code}[1]{%
+    \begingroup
+    \sethlcolor{lightgray}%
+    \hl{#1}%
+    \endgroup
+}
+\titleformat{\paragraph}[runin]
+  {\bfseries\headerstyle}
+  {}
+  {0pt}
+  {\color{black}}
+\titlespacing*{\paragraph}
+  {0pt}
+  {\baselineskip}
+  {0.5em}
+
+% deepred
+% Colorblind friendly colors from IBM 
+\definecolor{yel}{RGB}{255,176,0} 
+\definecolor{ora}{RGB}{254,97,0} 
+\definecolor{pin}{RGB}{220,38,127} 
+\definecolor{purp}{RGB}{120,94,240} 
+\definecolor{blu}{RGB}{100,143,255} 
+
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shapes.symbols, arrows.meta, positioning, fit, backgrounds, calc, intersections, math}
+\usepackage{fontawesome5}
+\pgfdeclarelayer{background}
+\pgfsetlayers{background,main}
+\let\Cross\relax
+\let\Square\relax
+\usepackage{bbding}
+
+% codeRed
+\definecolor{best}{HTML}{5e3c99} 
+\definecolor{good}{HTML}{b2abd2} 
+\definecolor{bad}{HTML}{fdb863} 
+\definecolor{worst}{HTML}{e66101} 
+
+\usepackage[many]{tcolorbox}    	% for COLORED BOXES (tikz and xcolor included)
+
+\newtcolorbox{RQanswer}[1][]{%
+    colback=ibm-blue!50,
+    colframe=black!5,
+    notitle,
+    sharp corners,
+    borderline west={2pt}{0pt}{ibm-purple},
+    enhanced,
+    breakable,
+    right=6pt,
+    top=0pt,
+    bottom=0pt,
+    }
+
+% Number of models in total
+\newcommand{\numModels}{70}
+% Colors
+\newcommand{\refusal}[1]{{\color{good}#1}}
+\newcommand{\harmless}[1]{{\color{best}#1}}
+\newcommand{\warning}[1]{{\color{bad}#1}}
+\newcommand{\answer}[1]{{\color{worst}#1}}
+
+% traces
+\newtheorem{definition}{Definition}
+\newcommand{\definitionautorefname}{Definition}
+\usepackage{tablefootnote}
+
+% modelSee
+\definecolor{yel}{rgb}{1.0000,0.6902,0.0000} % Hex #ffb000, RGB (255,176,0)
+\definecolor{ora}{rgb}{0.9961,0.3804,0.0000} % Hex #fe6100, RGB (254,97,0)
+\definecolor{pin}{rgb}{0.8627,0.1490,0.4980} % Hex #dc267f, RGB (220,38,127)
+\definecolor{pur}{rgb}{0.4706,0.3686,0.9412} % Hex #785ef0, RGB (120,94,240)
+\definecolor{blu}{rgb}{0.3922,0.5608,1.0000} % Hex #648fff, RGB (100,143,255)
+\definecolor{rqframe}{RGB}{200,200,200}  % very light gray frame
+
+\newsavebox{\RQbox}
+
+\usepackage{layout}
+
+
+% \newenvironment{RQanswer}
+% {%
+%   \par\smallskip
+%   \begin{lrbox}{\RQbox}%
+%   \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+%   \setlength{\leftskip}{5pt}
+% }
+% {%
+%   \end{minipage}%
+%   \end{lrbox}%
+%   \noindent\fcolorbox{rqframe}{blu}{\usebox{\RQbox}}%
+%   \par\smallskip
+% }
+
 \begin{document}
 
 %% Specify the title and author of the thesis. This information will be used on
@@ -29,15 +139,13 @@
 
 %% The (optional) dedication can be used to thank someone or display a
 %% significant quotation.
-\dedication{\epigraph{I [...] like to give the maximum in everything I do. The maximum I have. The
-    maximum I can give. I am not perfect. But if I do something, I do it [as best I can].
-    %And many people are not made like this. There are only few. But I like these few.
-  }{Reinhold Messner}}
-
+\dedication{\epigraph{A charger's saddle is an exalted throne, \\
+the best companion in all time is a book.
+  }{Al-Mutanabbi}}
 \tableofcontents
 
-\include{summary/summary}
-\include{acks/acks}
+\include{summary}
+\include{acks}
 
 %% Use Arabic numerals for the page numbers of the chapters.
 \mainmatter
@@ -45,10 +153,14 @@
 %% Turn on thumb indices.
 \thumbtrue
 
-\include{introduction/introduction}
-\include{conclusion/conclusion}
-% \include{chapters/}
+\include{introduction}
+\include{chapters/extending}
+\include{chapters/deepred}
+\include{chapters/codeRed}
+\include{chapters/traces}
+\include{chapters/modelSee}
 
+\include{conclusion}
 %% Use letters for the chapter numbers of the appendices.
 %\appendix
 
@@ -61,10 +173,10 @@
 \addcontentsline{toc}{chapter}{Bibliography}
 \setheader{Bibliography}
 
-The URLs in this thesis have been archived on Archive.org, and their link target in digital editions refers
-to this timestamped version.
+%The URLs in this thesis have been archived on Archive.org, and their link target in digital editions refers
+%to this timestamped version.
 
-\bibliographystyle{unsrt}
+\bibliographystyle{unsrtnat}
 % argument is your BibTeX string definitions and bibliography database(s)
 \bibliography{dissertation}
 
@@ -75,9 +187,9 @@ to this timestamped version.
 \addcontentsline{toc}{chapter}{Glossary}
 \setheader{Glossary}
 
-\include{cv/cv}
-\include{publications/publications}
-\include{ipa/ipadissertations_2018}
+\include{cv}
+\include{publications}
+\include{ipadissertations_2018}
 
 \end{document}
 
