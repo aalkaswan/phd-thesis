@@ -6,13 +6,14 @@
 \DeclareOption{nativefonts}{\@nativefontstrue}
 \newif\if@print
 \DeclareOption{print}{\@printtrue}
+% \DeclareOption{print}{\@printfalse}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
 \ProcessOptions\relax
 
 \LoadClass[10pt]{book}
 
 %% Import packages
-\RequirePackage{fontawesome}
+% \RequirePackage{fontawesome}
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
 \RequirePackage{txfonts}
@@ -77,7 +78,7 @@
     
     %% \RequirePackage{fourier}
     %% The style for titles is small caps.
-    \def\titlefont{\rmfamily}
+    \renewcommand*\familydefault{\sfdefault} \def\titlefont{\sffamily}
     \def\titleshape{\scshape}
     \def\titlestyle{\titlefont\titleshape\bfseries}
     \if@print
@@ -92,14 +93,23 @@
     %% for monospace and Cambria for math.
     \RequirePackage{unicode-math}
 
-    \setmainfont[Path = fonts/libertinus/, ItalicFont=libertinusserif-italic.otf, BoldFont=libertinusserif-bold.otf, BoldItalicFont=libertinusserif-bolditalic.otf]{libertinusserif-regular.otf}
-    \setsansfont[Path = fonts/libertinus/, BoldFont=libertinussans-bold.otf, ItalicFont=libertinussans-italic.otf]{libertinussans-regular.otf}
+    \setmainfont[
+      Path = fonts/libertinus/,
+      BoldFont = libertinussans-bold.otf,
+      ItalicFont = libertinussans-italic.otf
+    ]{libertinussans-regular.otf}
+    
+    \setsansfont[
+      Path = fonts/libertinus/,
+      BoldFont = libertinussans-bold.otf,
+      ItalicFont = libertinussans-italic.otf
+    ]{libertinussans-regular.otf}
+    
     \setmathfont[Path = fonts/libertinus/]{libertinusmath-regular.otf}
     \setmonofont[Scale=MatchLowercase, Path=fonts/inconsolata/]{Inconsolata-Regular.ttf}
-    %% The default style for text is Tahoma (sans-serif).
-    %\renewcommand*\familydefault{\sfdefault}
-    %% The default style for titles is Bookman Old Style (serif).
-    \def\titlefont{\rmfamily}
+    
+    \renewcommand*\familydefault{\sfdefault}
+    \def\titlefont{\sffamily}
     \def\titleshape{}
     \if@print
         \def\titlestyle{\titlefont\titleshape}
@@ -111,7 +121,7 @@
 \fi
 
 \RequirePackage{paralist}
-\RequirePackage[noabbrev]{cleveref}
+\RequirePackage[noabbrev, nameinlink]{cleveref}
 \Crefname{enumi}{Step}{Steps}
 \crefname{enumi}{step}{steps}
 
@@ -126,7 +136,7 @@
 \RequirePackage{pifont}
 
 \RequirePackage{textcomp}
-\RequirePackage{slashbox}
+% \RequirePackage{slashbox}
 
 
 \RequirePackage{mdframed}
@@ -165,7 +175,7 @@
 
 % *** GRAPHICS RELATED PACKAGES ***
 %
-\RequirePackage{subfig}
+% \RequirePackage{subfig}
 %% Make figures appear in the same section (to avoid a bunch of figures at the end of a section)
 \RequirePackage[section]{placeins}
 % declare the path(s) where your graphic files are
@@ -251,15 +261,22 @@
 \definecolor{tudelft-bright-green}{cmyk}{0.36,0,1,0}
 \definecolor{tudelft-yellow}{cmyk}{0.02,0,0.54,0}
 
+% ibm colorblind friendly colors
+\definecolor{ibm-yellow}{rgb}{1.0000,0.6902,0.0000} % Hex #ffb000, RGB (255,176,0)
+\definecolor{ibm-orange}{rgb}{0.9961,0.3804,0.0000} % Hex #fe6100, RGB (254,97,0)
+\definecolor{ibm-pink}{rgb}{0.8627,0.1490,0.4980} % Hex #dc267f, RGB (220,38,127)
+\definecolor{ibm-purple}{rgb}{0.4706,0.3686,0.9412} % Hex #785ef0, RGB (120,94,240)
+\definecolor{ibm-blue}{rgb}{0.3922,0.5608,1.0000} % Hex #648fff, RGB (100,143,255)
+
 %% Use TU Delft cyan as the color for titles, unless the 'print' option is
 %% specified, in which case we use anthracite, a dark gray, which is also used
 %% for the thumb indices.
 \definecolor{anthracite}{cmyk}{0,0,0,1}
 \if@print
-    \colorlet{title}{tudelft-cyan}
+    \colorlet{title}{ibm-blue}
     %\colorlet{title}{anthracite}
 \else
-    \colorlet{title}{tudelft-cyan}
+    \colorlet{title}{ibm-blue}
 \fi
 \colorlet{thumb}{anthracite}
 
