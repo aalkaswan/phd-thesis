@@ -65,19 +65,15 @@ The second perspective, \emph{Security of LLMs}, shifts the focus from the use o
 These two perspectives are closely connected. The same capabilities that make LLMs useful for security tasks can also make them risky: a model that can reason about vulnerabilities may assist defenders, but it may also lower the barrier to misuse; a model that has learned from large code corpora may provide useful programming support, but it may also leak or reproduce problematic training data. Meaningful progress therefore requires studying capability and risk together. This thesis treats them not as separate topics, but as mutually informing aspects of the same technical development: the growing role of LLMs in software security.
 
 \section{Goals and Research Questions}
-These perspectives lead to several goals that structure the thesis. The first goal is concerned with \emph{capability}: determining how LLMs can be adapted and evaluated for realistic software-security tasks. This includes moving beyond abstract code benchmarks toward settings that better reflect the conditions under which security work is performed, such as decompiled-code analysis, interactive cyber environments, and multi-step agentic workflows.
-
-The second goal is concerned with \emph{risk}: characterising the security, privacy, safety, and reliability concerns introduced by code-oriented LLMs. These risks include the possibility that models provide harmful technical assistance, memorise and reveal training data, or reproduce buggy code patterns. Studying these risks is essential because LLM outputs are increasingly used in practical software-engineering contexts, where unsafe or unreliable behaviour may propagate into real systems.
-
-The third goal is concerned with \emph{data sharing and cumulative research}. Across the thesis, the empirical studies produce datasets, benchmarks, evaluation scripts, and analysis pipelines that are intended to support reproducibility and follow-on work. This goal is particularly important in LLM and security research, where opaque datasets and inconsistent evaluation practices can make results difficult to interpret or compare~\cite{siddiq2025large}. At the same time, sharing artefacts in this domain requires care: several artefacts involve dual-use security tasks, harmful prompts, extraction methods, or sensitive code data. The thesis therefore treats responsible artefact release as part of the research contribution itself.
-
-These goals are captured by two research questions. The first research question addresses the capability side of the thesis:
+These perspectives lead to several goals that structure the thesis. The first goal is concerned with \emph{capability}: determining how LLMs can be adapted and evaluated for realistic software-security tasks. This includes moving beyond abstract code benchmarks toward settings that better reflect the conditions under which security work is performed, such as decompiled-code analysis, interactive cyber environments, and multi-step agentic workflows. This goal is captured by the first research question.
 
 \begin{RQanswer}
 \textbf{RQ1:} How can LLMs be adapted and rigorously evaluated for realistic software-security tasks?
 \end{RQanswer}
 
 This question asks how models that are primarily trained on source code and natural language can be extended to security-relevant settings, and how their performance should be measured once they are placed in those settings. The emphasis is on realistic evaluation: rather than assessing models only on simplified or isolated benchmarks, the thesis studies how they behave under conditions that more closely resemble practical security work. This question also supports the trajectory goal by examining how model behaviour changes across task settings, evaluation designs, and model properties.
+
+The second goal is concerned with \emph{risk}: characterising the security, privacy, safety, and reliability concerns introduced by code-oriented LLMs. These risks include the possibility that models provide harmful technical assistance, memorise and reveal training data, or reproduce buggy code patterns. Studying these risks is essential because LLM outputs are increasingly used in practical software-engineering contexts, where unsafe or unreliable behaviour may propagate into real systems.
 
 The second research question focuses on the risks introduced by code-oriented LLMs:
 
@@ -87,19 +83,45 @@ The second research question focuses on the risks introduced by code-oriented LL
 
 This question shifts attention from LLMs as instruments for security work to LLMs as systems that themselves require security analysis. Code-oriented LLMs may reveal memorised training data, provide harmful assistance, or reproduce insecure and buggy code patterns. These risks are particularly consequential because generated code and technical advice can be incorporated directly into software systems. The thesis therefore examines not only whether LLMs are useful in software-security contexts, but also what forms of misuse, leakage, and unreliable behaviour must be accounted for when such models are deployed. 
 
+The third goal is concerned with \emph{data sharing and cumulative research}. Across the thesis, the empirical studies produce datasets, benchmarks, evaluation scripts, and analysis pipelines that are intended to support reproducibility and follow-on work. This goal is particularly important in LLM and security research, where opaque datasets and inconsistent evaluation practices can make results difficult to interpret or compare~\cite{siddiq2025large}. At the same time, sharing artefacts in this domain requires care: several artefacts involve dual-use security tasks, harmful prompts, extraction methods, or sensitive code data. The thesis therefore treats responsible artefact release as part of the research contribution itself.
+
 Together, these research questions address the two central perspectives of the thesis: RQ1 studies LLMs as tools for software-security work, while RQ2 studies code-oriented LLMs as systems that introduce security, privacy, safety, and reliability risks. The data-sharing goal cuts across both questions by making the resulting datasets, benchmarks, and evaluation pipelines available for reproducible and cumulative research.
 
 \section{Overarching Methods}
-In this thesis we use a common empirical methodology across the chapters. First, we construct domain-specific datasets, benchmarks, and evaluation settings for security-relevant software-engineering tasks. Second, we adapt and evaluate LLMs through fine-tuning, prompting, and task-specific experimental design. Third, we compare models and techniques to understand how these factors shape behaviour.
+In this thesis we use a common empirical methodology across the chapters. 
 
-We design the evaluations to reflect realistic security settings where possible. We also apply security-oriented analyses, including harmfulness assessment, extraction attacks, memorisation measurement, and exposure-aware evaluation. Across these studies, the release of datasets, benchmarks, and evaluation artefacts is treated as a core part of the contribution, while accounting for dual-use and privacy constraints.
+\subsection{Domain-Specific Dataset and Benchmark Construction}
+Each chapter begins by constructing or curating a dataset or benchmark
+environment that reflects the structure of the target security task. We
+treat dataset construction as a research contribution in its own right,
+rather than a prerequisite for the experiments.
+
+Where no suitable dataset exists, we build one from scratch. In \Cref{ch:extending}, we mine and compile CAPYBARA, because no existing benchmark covers binary-level code summarisation at the required scale~\cite{lu2021codexglue}. In \Cref{ch:traces}, we construct a code-extraction benchmark, because the existing extraction challenge of~\citeauthor{carlini2021extracting} targets natural language and no equivalent code benchmark was available~\cite{carlini2021extracting,biderman2023emergent}.
+
+Where a well-known dataset exists but lacks the evaluation machinery the task demands, we extend it. In \Cref{ch:modelSee}, we build an exposure-aware evaluation pipeline around the ManySStuBs4J benchmark~\cite{karampatsis2020often}, augmenting it with membership inference against the Stack-v2 training corpus~\cite{lozhkov2024starcoder2stackv2}. In \Cref{ch:deepred}, we curate a set of Capture The Flag challenges and wrap them in a virtualised benchmark harness with checkpoint-based partial-credit scoring.
+
+\subsection{Model Adaptation and Task-Specific Evaluation}
+Having constructed a suitable evaluation setting, each chapter adapts one
+or more LLMs to the task and evaluates them under a set of structured
+research questions.
+
+In~\cref{ch:extending}, adaptation is achieved through fine-tuning.
+We apply the transfer-learning paradigm~\cite{wang2021codet5}. The evaluation follows standard code-summarisation practice~\cite{evaluationSummarization}.
+
+In~\cref{ch:deepred,ch:codered,ch:traces,ch:modelSee}, adaptation is achieved primarily through prompting rather than weight updates. In~\cref{ch:deepred}, LLMs are placed inside agentic scaffolding with tool access and a reflection-prompting mechanism~\cite{yao2022react,shinn2023reflexion}, evaluated inside full virtual-machine environments that isolate each agent run. In \Cref{ch:codered}, models are evaluated on a dataset of handwritten prompts. In~\cref{ch:traces,ch:modelSee}, models are prompted with prefixes of varying length, and completions are compared against held-out suffixes using exact-match and fuzzy-match metrics.
+
+\subsection{Comparitive Analysis of Models and Techniques}
+Each chapter evaluates multiple models, configurations, or techniques in order to characterise not just whether a capability or risk exists, but how it varies across model families, sizes, and adaptation choices. Model sets span open-weight and proprietary models, code-specific and general-purpose models, and different parameter scales, allowing the studies to situate individual results within a broader landscape.
+
+Where comparisons require human judgement, we establish inter-rater
+reliability before drawing conclusions. In both~\Cref{ch:codered} and~\cref{ch:deepred} we use multiple human raters to label model responses. Both chapters use the human-agreement baseline to validate automatic evaluators before scaling up. The human-derived labels were used to train and validate an automatic classifier in~\cref{ch:codered} and to validate an LLM judge in~\cref{ch:deepred}. In both cases this was to make large-scale comparison feasible.
 
 \section{Chapters}
-In the first part of the thesis we examine \emph{LLMs for Security}. We study how LLMs can be adapted and evaluated for security-relevant tasks that resemble practical workflows. In the second part of the thesis we examine the \emph{Security of LLMs}.
+In the first part of the thesis we examine~\emph{LLMs for Security}. We study how LLMs can be adapted and evaluated for security-relevant tasks that resemble practical workflows. In the second part of the thesis we examine the~\emph{Security of LLMs}.
 
 \Cref{ch:extending} focuses on binary reverse engineering, where analysts often need to understand programs without access to source code. We show that source-code-pretrained models can be extended to summarise decompiled functions. We contribute the CAPYBARA dataset, the BinT5 model, and an empirical evaluation of binary-function summarisation. In this chapter we demonstrate that LLMs can support program understanding in low-level security workflows.
 
-\Cref{ch:deepred} moves from static code understanding to interactive problem solving. We use Capture The Flag challenges as a controlled but realistic setting for studying LLM-based cyber agents in virtualised environments. In this chapter we create DeepRed, a benchmark framework with checkpoint-based partial-credit scoring, and evaluate current LLM agents on realistic CTF tasks. The broader contribution is to show that realistic evaluation is necessary for understanding the actual capability boundaries of cyber agents. \Cref{ch:codered} complements these capability evaluations by showing that software-engineering capability must also be evaluated under misuse-oriented task formulations. A model that can answer programming and security questions may be useful in legitimate settings, but the same capability can also produce harmful assistance. This chapter therefore connects realistic capability evaluation with the need to assess whether models remain safe when technical competence is exercised in harmful contexts.
+\Cref{ch:deepred} moves from static code understanding to interactive problem solving. We use Capture The Flag challenges as a controlled but realistic setting for studying LLM-based cyber agents in virtualised environments. In this chapter we create DeepRed, a benchmark framework with checkpoint-based partial-credit scoring, and evaluate current LLM agents on realistic CTF tasks. The broader contribution is to show that realistic evaluation is necessary for understanding the actual capability boundaries of cyber agents.
 
 \Cref{ch:codered} connects capability with risk by studying harmfulness in software engineering. LLMs used for programming can assist legitimate development and security work, but the same technical competence can also support malicious or unsafe tasks. In this chapter we develop a taxonomy of harmful software-engineering scenarios, a prompt dataset, and an automatic evaluator for assessing model behaviour. In this chapter we therefore position harmfulness as the link between the practical utility of LLMs and the risks created by unsafe or misaligned behaviour.
 

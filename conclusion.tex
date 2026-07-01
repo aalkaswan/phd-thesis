@@ -1,7 +1,7 @@
 \chapter{Conclusion}
 \label{conclusion}
 
-In this chapter we conclude the thesis by revisiting the research questions, summarising the cross-cutting findings, and discussing the broader implications. We then reflect on the societal impact of LLMs in software security, return to the thesis goals, and outline directions for future work.
+In this chapter we conclude the thesis by revisiting the research questions, summarising the cross-cutting findings, and discussing the broader implications. We then reflect on the societal impact of LLMs in software security, and outline directions for future work.
 
 \section{Revisiting the Research Questions}
 In this section we revisit and answer the two research questions laid out in \cref{introduction}.
@@ -39,6 +39,19 @@ The second cross-cutting finding is that realistic evaluation matters. Claims sh
 
 The third finding is that artefacts matter. The datasets, benchmarks, prompt sets, execution traces, evaluation scripts, and analysis pipelines developed in this thesis are part of the research contribution because they make capability and risk claims inspectable, repeatable, and extensible.
 
+\section{Data Sharing and Cumulative Research}
+A recurring goal of this thesis has been to contribute not only findings, but also reusable research artefacts. The chapters introduce datasets, models, benchmark harnesses, prompt sets, scoring rubrics, evaluation scripts, and analysis pipelines. These artefacts support replication, comparison, and follow-on work. They also make it possible to evaluate new models as the field changes.
+
+This is especially important in LLM research because opaque datasets and evaluation practices limit interpretability. Without shared artefacts, it becomes difficult to determine whether improvements are due to better models, different data, benchmark contamination, evaluation choices, or implementation details. In software security, this problem is amplified because models and benchmarks evolve quickly, and because many claims about capability or risk are sensitive to the exact task setting.
+
+At the same time, data sharing in this area cannot be treated as an unconditional good. Several artefacts in this thesis concern dual-use tasks, or sensitive data. Responsible sharing therefore requires selective openness, documentation, and safeguards. Some artefacts can be released openly; others require redaction, access restrictions, or warnings about intended use. The goal is to preserve scientific utility while reducing foreseeable harm.
+
+Responsible artefact release is therefore part of the thesis contribution. It supports cumulative research while acknowledging the security and privacy constraints of the domain. This returns to one of the goals stated in the introduction: producing and responsibly sharing datasets, benchmarks, and evaluation pipelines that make LLM research in software security more reproducible and cumulative.
+
+The artefacts released with~\cref{ch:extending} illustrate this role well. The chapter introduced the CAPYBARA dataset and the BinT5 models, both of which have gone on to be reused in later research on binary-code understanding. \citeauthor{he2025retrofit} drew on CAPYBARA to train and evaluate RETROFIT, a model that shares the same backbone as BinT5~\cite{he2025retrofit}, while \citeauthor{lu2025malsight} incorporated CAPYBARA as a source of benign binary summaries in the MalS dataset and adopted BinT5 as a baseline~\cite{lu2025malsight}. Beyond these, a number of further studies have used BinT5 as a baseline for binary-code summarisation and related evaluation tasks~\cite{zhu2025misum, xiong2023hext5, shang2026empirical, jin2023binary, shang2025foc, shang2025binmetric}.
+
+By contrast, the artefacts accompanying~\cref{ch:traces} attracted comparatively little reuse, even though the paper itself was cited more often. \citeauthor{chu2025scrub} repurposed the memorised samples as a retained set for measuring retention after unlearning~\cite{chu2025scrub}; \citeauthor{chen2024promise} adapted the data extraction strategies and the targeted data extraction security game~\cite{chen2024promise}; and \citeauthor{jiang2025effective} reused the same evaluation method as a baseline~\cite{jiang2025effective}. This gap likely stems from the fact that the dataset assembled in~\cref{ch:traces} was considerably smaller and more model-specific than CAPYBARA~\cite{alkaswan2023extending}. Whereas CAPYBARA comprised thousands of mined and processed samples that other researchers could readily take up, the dataset from~\cref{ch:traces} was narrower and far less transferable owing to its problem domain.
+
 \section{Broader Implications}
 For software engineering, the main implication is that LLM evaluation should move beyond task performance alone. Accuracy, pass rates, and benchmark scores remain useful, but they are insufficient for systems that may be deployed in high-impact software workflows. Evaluations should also consider harmlessness, data exposure, memorisation, reliability, and the conditions under which models fail. This is especially important for coding assistants, where generated code may be incorporated into production systems with limited inspection.
 
@@ -57,17 +70,6 @@ However, these benefits are accompanied by significant risks. LLMs can amplify a
 
 The societal value of LLMs in software security therefore depends on rigorous evaluation, transparent artefacts, responsible sharing, and risk-aware deployment. LLMs should not be adopted in security-sensitive settings solely because they appear capable in demonstrations. Their deployment should be guided by evidence about their limitations, failure modes, exposure risks, and misuse potential. Human oversight remains essential, particularly where outputs may affect critical systems, sensitive data, or offensive cyber capability.
 
-\section{Data Sharing and Cumulative Research}
-A recurring goal of this thesis has been to contribute not only findings, but also reusable research artefacts. The chapters introduce datasets, models, benchmark harnesses, prompt sets, scoring rubrics, evaluation scripts, and analysis pipelines. These artefacts support replication, comparison, and follow-on work. They also make it possible to evaluate new models as the field changes.
-
-This is especially important in LLM research because opaque datasets and evaluation practices limit interpretability. Without shared artefacts, it becomes difficult to determine whether improvements are due to better models, different data, benchmark contamination, evaluation choices, or implementation details. In software security, this problem is amplified because models and benchmarks evolve quickly, and because many claims about capability or risk are sensitive to the exact task setting.
-
-At the same time, data sharing in this area cannot be treated as an unconditional good. Several artefacts in this thesis concern dual-use tasks, or sensitive data. Responsible sharing therefore requires selective openness, documentation, and safeguards. Some artefacts can be released openly; others require careful framing, redaction, access restrictions, or warnings about intended use. The goal is to preserve scientific utility while reducing foreseeable harm.
-
-Responsible artefact release is therefore part of the thesis contribution. It supports cumulative research while acknowledging the security and privacy constraints of the domain. This returns to one of the goals stated in the introduction: producing and responsibly sharing datasets, benchmarks, and evaluation pipelines that make LLM research in software security more reproducible and cumulative.
-
-The artefacts released with \Cref{ch:extending} illustrate this role. The chapter introduced the CAPYBARA dataset and the BinT5 models, which have since been reused in subsequent research on binary-code understanding. \citeauthor{he2025retrofit} reused CAPYBARA to train and evaluate RETROFIT, a model based on the same backbone as BinT5~\cite{he2025retrofit}. \citeauthor{lu2025malsight} used CAPYBARA as a source of benign binary summaries in the MalS dataset and included BinT5 as a baseline~\cite{lu2025malsight}. Several other studies have also adopted BinT5 as a baseline for binary-code summarisation and related evaluation tasks~\cite{zhu2025misum, xiong2023hext5, shang2026empirical, jin2023binary, shang2025foc, shang2025binmetric}.
-
 \section{Limitations and Future Work}
 The findings of this thesis should be understood as evidence about trajectories rather than final capability limits. LLMs, agent architectures, alignment methods, and evaluation practices are evolving rapidly. Models that are limited today may be surpassed quickly. Conversely, risks that appear manageable under current capabilities may become more severe as models become more autonomous, more widely deployed, or more deeply integrated into development environments.
 
@@ -75,7 +77,7 @@ Future work should therefore continue evaluating newer models and richer agent s
 
 Future work should also improve evaluation methods for harmfulness and safety in software engineering. Software-specific harmfulness remains difficult to define because the same technical information can be benign or harmful depending on context. Better evaluations should consider user intent, deployment setting, code functionality, and the practical usefulness of the generated response. They should also study interventions, including safer training data, domain-specific alignment, output filtering, and model behaviours under adversarial prompting.
 
-For memorisation and exposure, future work should develop stronger membership-inference and extraction techniques, as well as better mitigation strategies. More precise exposure measurements would help distinguish memorisation from generalisation and would make it possible to assess partial or fuzzy matches rather than only exact exposure. Mitigation work should study data deduplication, data filtering, model editing, privacy-preserving training, and post-training safeguards.
+For memorisation and exposure, future work should develop stronger membership-inference and extraction techniques, as well as better mitigation strategies. More precise exposure measurements would help distinguish memorisation from generalisation.
 
 Finally, future work should further connect exposure-aware evaluation to software reliability. If LLM-generated code is shaped by prior exposure to buggy or fixed examples, then evaluation protocols should account for training-data provenance and benchmark contamination. Developers and researchers need methods that can identify when generated code is likely to be memorised, when it is likely to reproduce known defects, and when alternative completions should be preferred.
 
