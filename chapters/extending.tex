@@ -1,118 +1,20 @@
-% \documentclass[10pt,conference,switch]{IEEEtran}
-% \IEEEoverridecommandlockouts
-% \usepackage{amsmath,amssymb,amsfonts}
-% \usepackage{algorithmic}
-% \usepackage{graphicx}
-% \usepackage{textcomp}
-% \usepackage[table]{xcolor}
-% \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
-%     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
-
-% \usepackage{enumitem}
-
-
-% %My Settings
-% \setlength {\marginparwidth }{2cm}
-% \usepackage{todonotes}
-% \usepackage[numbers, sort&compress]{natbib}
-% \usepackage{url}
-% \usepackage{booktabs}
-% \usepackage{caption}
-% \usepackage{multirow}
-% \usepackage{censor}
-% \usepackage{hyperref}
-% \usepackage{soul}
-% \newcommand{\code}[1]{%
-%   \begingroup
-%   \sethlcolor{lightgray}%
-%   \hl{#1}%
-%   \endgroup
-% }
-% \usepackage{subcaption}
-% \usepackage{xcolor}
-% \newcommand{\email}[1]{\href{mailto:#1}{#1}}
-
-% % https://tex.stackexchange.com/a/458208 
-% \makeatletter
-% \newcommand{\linebreakand}{%
-%   \end{@IEEEauthorhalign}
-%   \hfill\mbox{}\par
-%   \mbox{}\hfill\begin{@IEEEauthorhalign}
-% }
-% \makeatother
-
-
-% \pagestyle{plain}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%% Minted Package Options %%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-%%%%%%% Draft Numbers %%%%%%%
-% \linenumbers
-
-% \begin{document}
-
-\chapter{Extending Source Code Pre-Trained Language Models to Summarise Decompiled Binaries\\
-% {\footnotesize \textsuperscript{*}Note: Sub-titles are not captured in Xplore and
-% should not be used}
-% \thanks{Applicable funding}
-}
+\chapter[Pre-Trained Language Models to Summarise Decompiled Binaries]{Extending Source Code Pre-Trained Language Models to Summarise Decompiled Binaries}
 
 \label{ch:extending}
-% \author{
-% \IEEEauthorblockN{Ali Al-Kaswan}
-% \IEEEauthorblockA{\textit{Delft University of Technology} \\
-% % \textit{name of organization (of Aff.)}\\
-% Delft, The Netherlands \\
-% \email{a.al-kaswan@tudelft.nl}} 
-% \and
-% \IEEEauthorblockN{Toufique Ahmed}
-% \IEEEauthorblockA{\textit{University of California, Davis} \\
-% % \textit{name of organization (of Aff.)}\\
-% Davis, California, USA \\
-% \email{tfahmed@ucdavis.edu}}
-% \and
-% \IEEEauthorblockN{Maliheh Izadi}
-% \IEEEauthorblockA{\textit{Delft University of Technology} \\
-% % \textit{name of organization (of Aff.)}\\
-% Delft, The Netherlands \\
-% \email{m.izadi@tudelft.nl}}
-% \linebreakand
-% \IEEEauthorblockN{Anand Ashok Sawant}
-% \IEEEauthorblockA{\textit{University of California, Davis} \\
-% % \textit{name of organization (of Aff.)}\\
-% Davis, California, USA \\
-% \email{asawant@ucdavis.edu}}
-% \and 
-% \IEEEauthorblockN{Premkumar Devanbu}
-% \IEEEauthorblockA{\textit{University of California, Davis} \\
-% % \textit{name of organization (of Aff.)}\\
-% Davis, California, USA \\
-% \email{ptdevanbu@ucdavis.edu}}
-% \and
-% \IEEEauthorblockN{Arie van Deursen}
-% \IEEEauthorblockA{\textit{Delft University of Technology} \\
-% % \textit{name of organization (of Aff.)}\\
-% Delft, The Netherlands \\
-% \email{arie.vandeursen@tudelft.nl}}
-% }
 
-% \maketitle
 
 \begin{abstract}
 \emph{Binary reverse engineering} is used to understand and analyse programs for which the source code is unavailable. 
 Decompilers can help, transforming opaque binaries into a more readable source code-like representation. 
 Still, reverse engineering is difficult and costly, 
-involving considering effort in labelling code
+involving considerate effort in labelling code
 with helpful summaries. 
 %Current status and challenges
 While the automated summarisation of decompiled code can help reverse engineers understand and analyse binaries, current work mainly focuses on summarising source code, and no suitable dataset exists for this task.
 % proposed
 In this work, 
 we extend large pre-trained language models of source code 
-to summarise de-compiled binary functions.
+to summarise decompiled binary functions.
 Furthermore, we investigate 
 the impact of \textit{input} and \textit{data properties} 
 on the performance of such models.
@@ -136,7 +38,9 @@ transferring knowledge
 when working with less expressive input formats
 such as stripped binaries.
 \end{abstract}
+% }
 
+\newpage
 % \begin{IEEEkeywords}
 % Decompilation, Binary, Reverse Engineering, Summarization, Deep Learning, Pre-trained Language Models, CodeT5,
 % Transformers
@@ -157,14 +61,14 @@ Following~\cite{dualChannel}, source code can be described as having two informa
 The compilation process, which transforms readable code into executable binaries, removes much of the information contained in the natural channel. Especially stripped binaries --- binaries of which the symbol table is removed --- are challenging, since they have almost no identifiers at all as can be observed in Figure~\ref{fig:stripExample}.
 
 %State goal of paper
-The goal of this paper is
+The goal of this chapter is
 to advance the field of binary reverse engineering by
 exploring the application of code summarisation to decompiled binaries
 by taking advantage of source code pre-trained language models.
 
 %Need for a dataset + Capybara
 However, there exists no dataset of aligned binaries 
-and source code summaries since this is a new and unexplored task. As pointed out by~\citeauthor{recommend_summarization}, the lack of standardised datasets is a major barrier to ongoing research, which we will address for this task~\cite{recommend_summarization}. In this paper, we create a dataset containing pairs of decompiled and stripped-decompiled functions and summaries of these functions. During the creation of this dataset, we conform to the current best practices for dataset construction~\cite{recommend_summarization, Codesearchnet}.
+and source code summaries since this is a new and unexplored task. As pointed out by~\citeauthor{recommend_summarization}, the lack of standardised datasets is a major barrier to ongoing research, which we will address for this task~\cite{recommend_summarization}. In this chapter, we create a dataset containing pairs of decompiled and stripped-decompiled functions and summaries of these functions. During the creation of this dataset, we conform to the current best practices for dataset construction~\cite{recommend_summarization, Codesearchnet}.
 
 %The model BinT5
 We apply this dataset to an existing pre-trained language model using transfer learning, by fine-tuning this pre-trained model on our dataset. For this task, we selected a pre-trained CodeT5 model, which was only trained on source code~\cite{wang2021codet5}.
@@ -172,12 +76,12 @@ We apply this dataset to an existing pre-trained language model using transfer l
 %Experiments: Explore impact of decompilation, removing identifiers, stripping, duplication
 We perform experiments on this model to explore the impact of decompilation, and the importance of identifiers. Furthermore, we explore the impact of compiler optimisation levels, the dataset size and the level of duplication. 
 
-Our findings are that the decompilation and alignment of stripped functions has a very high failure rate; and the resulting stripped model has low performance. But, we found that the model shows state-of-the-art performance with both decompiled code as well as demi-stripped stripped code, code of which the identifiers were removed after decompilation. Our experiments on data duplication and dataset size further show that these models can be trained with few data, and that while duplicates have a high impact on performance, their presence is not paramount to model performance.
+Our findings are that the decompilation and alignment of stripped functions has a very high failure rate; and the resulting stripped model has low performance. But, we found that the model shows state-of-the-art performance with both decompiled code as well as demi-stripped code, code of which the identifiers were removed after decompilation. Our experiments on data duplication and dataset size further show that these models can be trained with few data, and that while duplicates have a high impact on performance, their presence is not paramount to model performance.
 
 %Our key result
 Our key result: \textit{language models pre-trained on source code can be fine-tuned on binaries, opening up a range of new possibilities for the automated analysis of binaries.}
 
-\textbf{To summarise, the main contributions of this paper are:}
+\textbf{To summarise, the main contributions of this chapter are:}
 \begin{itemize}
     \item CAPYBARA\footnote{CAPYBARA: \url{https://doi.org/10.5281/zenodo.7229809}}, a dataset of \textit{\textbf{C}ombined \textbf{A}ligned decom\textbf{P}iled \textbf{B}inar\textbf{Y} code \textbf{A}nd \textbf{R}elated \textbf{A}nnotations}. A novel dataset of aligned, C, decompiled, stripped-decompiled and demi-stripped summary pairs\footnote{Decompiled code with strip-like obfuscation applied} (Section~\ref{ext_dataset}); 
     \item BinT5\footnote{BinT5: \url{https://doi.org/10.5281/zenodo.7229913}}, a \textbf{Bin}ary summarisation Code\textbf{T5} model, a simple and straightforward adaptation of a source code trained code summarisation model to decompiled code using CAPYBARA (Section~\ref{model});
@@ -207,7 +111,7 @@ By default, if GCC is invoked without any optimisation options, the program will
              * |\textcolor{codegreen}{\textbf{@return}}| Synchronizing source
              */
             uint32_t rtp_sess_ssrc(const struct rtp_sock *rs){
-            	return rs ? rs -> enc.ssrc : 0;}
+                return rs ? rs -> enc.ssrc : 0;}
             \end{minted}
             \caption{Source rtp\_sess\_ssrc function}
             \label{fig:sourceExample}
@@ -249,7 +153,7 @@ By default, if GCC is invoked without any optimisation options, the program will
 \end{figure}
 
 \subsection{Ghidra}
-Ghidra\footnote{Ghidra: \url{https://web.archive.org/web/20220601075714/https://github.com/NationalSecurityAgency/ghidra}} is a free and open-source reverse engineering toolkit developed by the US National Security Agency. Ghidra contains many separate analysis modules that allow a reverse engineer to analyse binaries. Ghidra features a disassembler, which assembles binaries back into an intermediate representation. In the case of x86-x64 binaries like the binaries this work focuses on, the intermediate representation will be the Assembly language. The decompiler, on the other hand, is a processor language-agnostic transformation engine that takes the disassembled code and creates a source code representation, namely pseudo-C. Pseudo-C follows the general language conventions of C, but it cannot be compiled. 
+Ghidra\footnote{Ghidra: \url{https://web.archive.org/web/20220601075714/https://github.com/NationalSecurityAgency/ghidra}} is a free and open-source reverse engineering toolkit developed by the US National Security Agency. Ghidra contains many separate analysis modules that allow a reverse engineer to analyse binaries. Ghidra features a disassembler, which disassembles binaries back into an intermediate representation. In the case of x86-x64 binaries like the binaries this work focuses on, the intermediate representation will be the Assembly language. The decompiler, on the other hand, is a processor language-agnostic transformation engine that takes the disassembled code and creates a source code representation, namely pseudo-C. Pseudo-C follows the general language conventions of C, but it cannot be compiled. 
 
 Observe the relatively simple \code{rtp\_sess\_ssrc} function from \code{creytiv/re}\footnote{re: \url{https://archive.softwareheritage.org/swh:1:rev:1f928f6399068233de546678da3815c39367cd72}} shown in Figure \ref{fig:sourceExample}. We compile the project using the -O3 compiler level as defined in the project. We decompile the binaries using Ghidra's decompiler using the standard configuration, the resulting pseudo-code is shown in Figure~\ref{fig:decomExample}. We observe that aside from the function name, almost the entire natural channel has been destroyed by the compilation and decompilation process. The parameter and variable names are gone, any documentation is removed and the relatively simple logic has been unrolled to a much more difficult-to-understand representation. Ghidra also incorrectly labelled many of the variable types and failed to identify the \code{struct} datatype.
 
@@ -264,7 +168,7 @@ Like higher optimisation levels, the use of stripping can greatly complicate the
 
 For example, we compile, strip and decompile the function in Figure~\ref{fig:sourceExample}, and the resulting stripped decompiled function is shown in Figure~\ref{fig:stripExample}. In addition to the details lost by the decompilation process, the stripper removed all symbols, like the function names.
 
-\subsection{Code Summarisation Task:}
+\subsection{Code Summarisation Task}
 Code summarisation (also referred to as source code summarisation) is the task of writing short descriptions from source code, usually a single-sentence summary of the source code. The main use is for software documentation, like the one-sentence JavaDoc description used in Java~\cite{recommend_summarization}. This documentation is important for program comprehension and maintenance. But the process of writing and maintaining these descriptions is a labour-intensive and time-consuming task, which is where the benefits of automating that process arise. Automatic code summarisation is an active and popular research problem in the field of software engineering~\cite{recommend_summarization}.
 
 \subsection{Transformer-based Models}
@@ -287,7 +191,7 @@ We extract documentation from the original source code files to add descriptive 
 \begin{figure}
     \centering
     \includegraphics{figs/dataCollection.pdf}
-    \caption{Data Collection Pipeline}
+    \caption{Data collection pipeline}
     \label{fig:dataCollection}
 \end{figure}
 
@@ -344,7 +248,7 @@ The issue with code duplication in classical code summarisation is that the mode
 However, the use case outlined in this work is more akin to deobfuscation. As explained by~\citeauthor{allamanis_adverse}, deobfuscation could be a use case where duplicates are valid and part of the true distribution of the problem~\cite{allamanis_adverse}. Compiled code contains a lot of duplicate code, and understanding this code is still difficult and essential for understanding the binary. While regular source code allows the reader to look up code snippets, decompiled binaries have an additional obfuscation applied. We, therefore, focus on the model's performance on code with duplicates as we believe duplicates to be part of the true distribution of the data, but we also report the deduplicated results.
 
 \subsection{Dataset Properties}
-Table~\ref{tab:ext_dataset} shows the size of the processed dataset. Of the 2.1M aligned decompiled functions, we extract documentation for 215k of them, and we found that the majority of samples, 1.5M did not have any documentation at all. Furthermore, BinSwarm only provided us with 415k aligned stripped samples, and we can extract documentation for only 14k of these samples.
+\Cref{tab:ext_dataset} shows the size of the processed dataset. Of the 2.1M aligned decompiled functions, we extract documentation for 215k of them, and we found that the majority of samples, 1.5M did not have any documentation at all. Furthermore, BinSwarm only provided us with 415k aligned stripped samples, and we can extract documentation for only 14k of these samples.
 \begin{table}[htb]
     \centering
     \begin{tabular}{l|rr}
@@ -575,7 +479,7 @@ which could be used to pre-train language models,
 such that these models could support decompiled code out-of-the-box.
 
 While our work focused on decompiled code, our observations show some limits of transformer-based models and their applicability to different data. Our dataset can help and inspire other researchers to improve upon our work.
-We hope other researchers use this dataset to train and evaluate their own models. Furthermore, the process outlined in Chapter~\ref{ext_dataset} could help others construct standardised datasets for other tasks and languages. 
+We hope other researchers use this dataset to train and evaluate their own models. Furthermore, the process outlined in Section~\ref{ext_dataset} could help others construct standardised datasets for other tasks and languages. 
 
 \subsection{Threats to Validity}
 \textbf{Internal Validity} questions if other factors could have affected the outcome. The training and evaluation data contains a significant amount of noise, either in the form of badly decompiled functions or incorrect documentation. We carefully collect and process the data, but we are unable to know to which extent the documentation matches the original code. While machine learning models (and specifically NLP models) should be able to handle noisy data, this might introduce some bias into the models.
@@ -594,7 +498,7 @@ Binary reverse engineering and the use of NLP for software engineering are vast 
 \paragraph{Recovering Identifiers from Stripped Binaries}
 \textbf{Debin}~\cite{Debin} aims to recover debug information from stripped binaries. The authors use a tree-based classification and a probabilistic graph-based model. All the variable names and types are jointly recovered using a maximum a posteriori probability inference. \textbf{VarBERT}~\cite{VarBERT} uses a Transformer-based NLP model for the task of variable name recovery. The authors pre-trained a BERT model which is then fine-tuned to predict the names and types from \textit{unstripped} binaries.
 
-\textbf{FUNCRE}~\cite{FUNCRE} uses a pre-trained and fine-tuned ROBERTA~\cite{roberta} model to predict usages of inlined library functions. Recall that compilers with optimisations enabled can inline functions in the binary (Chapter~\ref{ext_background}). The authors use indelible markers, which do not get destroyed by the compiler, to mark usages of library functions and to construct a dataset and train a model.
+\textbf{FUNCRE}~\cite{FUNCRE} uses a pre-trained and fine-tuned ROBERTA~\cite{roberta} model to predict usages of inlined library functions. Recall that compilers with optimisations enabled can inline functions in the binary (Section~\ref{ext_background}). The authors use indelible markers, which do not get destroyed by the compiler, to mark usages of library functions and to construct a dataset and train a model.
 \paragraph{Binary Translation}
 \textbf{Neutron} \cite{Neutron} frames decompilation as a neural machine translation problem and utilises an Attention-LSTM-based neural translation network to translate disassembled binaries back to C source code. The binaries are not stripped and do not have any optimisations enabled. The translations created by Neutron can contain syntax errors, so the authors apply regular expressions to create a tailor-made syntax checker. Neutron achieves high accuracy on the translation task, but only on unstripped and non-optimised code.
 
@@ -603,12 +507,8 @@ Several aspects have not been properly addressed and investigated.
 The application of code summarisation methods to decompiled code has not been addressed by any work at all. Furthermore, some works on binary code fail to take compiler optimisations into account~\cite{Neutron}. We, therefore, investigate the application of code summarisation methods to decompiled code and we enable compiler optimisations.
    
 \section{Conclusion}
-In this paper, we proposed a new automatic binary code summarisation task. With this new task, we also introduce CAPYBARA, a novel dataset to train and evaluate models on this task, with both mined as well as synthetic data. Paired with this dataset, we train BinT5, a Transformer-based code summarisation model to show the effectiveness of CAPYBARA. We used BinT5 to further explore the datasets, outlining the inherent difficulties in the data.
+In this chapter, we proposed a new automatic binary code summarisation task. With this new task, we also introduce CAPYBARA, a novel dataset to train and evaluate models on this task, with both mined as well as synthetic data. Paired with this dataset, we train BinT5, a Transformer-based code summarisation model to show the effectiveness of CAPYBARA. We used BinT5 to further explore the datasets, outlining the inherent difficulties in the data.
 
 We found that while BinT5 shows considerable performance on regular decompiled code, but its performance is being hampered by the decompiler on stripped code, evidenced by BinT5s strong performance on demi-stripped code. Furthermore, we found that while duplicates have a large impact on the model, their presence is not paramount to the model's performance. Finally, we observe that BinT5 could be trained with just a fraction of the samples in CAPYBARA.
 
-Our work has shown that a well-known and well-studied task from the source code domain~\cite{evaluationSummarization}, namely source code summarisation, can be applied to binary code. This is only one of the many different applications of NLP for code. Our paper constitutes the first step in the application of source code NLP methods to such tasks on binary code. 
-% \bibliographystyle{IEEEtranN}
-% \bibliography{references.bib}
-
-% \end{document}
+Our work has shown that a well-known and well-studied task from the source code domain~\cite{evaluationSummarization}, namely source code summarisation, can be applied to binary code. This is only one of the many different applications of NLP for code. This chapter constitutes the first step in the application of source code NLP methods to such tasks on binary code. 

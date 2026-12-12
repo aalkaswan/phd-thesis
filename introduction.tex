@@ -2,14 +2,19 @@
 \label{introduction}
 
 \begin{abstract}
-Sample Abstract.
+Large language models are increasingly embedded in the software engineering workflow, and their ability to reason about code and natural language makes them equally relevant to software security, where they can support tasks such as program understanding, reverse engineering, and vulnerability analysis. At the same time, the properties that make these models useful for such work also introduce risks of their own: models trained on large code corpora may leak sensitive training data, generate insecure code, or provide harmful technical assistance.
+
+In this thesis we study this dual relationship between LLMs and software security. First, we examine how LLMs can be adapted and rigorously evaluated for realistic security-relevant tasks, moving beyond simplified benchmarks toward settings that reflect practical security work. Second, we examine the security, privacy, and safety risks that arise when code-oriented LLMs are themselves deployed, including memorisation, harmful outputs, and the propagation of flawed coding patterns. Across both directions, we place emphasis on realistic evaluation and the responsible release of datasets, benchmarks, and evaluation pipelines to support reproducible research.
+
+The resulting body of work offers a dual perspective: LLMs as tools that can meaningfully support software-security practice, and LLMs as systems that must themselves be evaluated and secured. With these findings we contribute to a more grounded understanding of both the opportunities and the risks that large language models bring to software security.
 \end{abstract}
 
+\newpage
 Large language models (LLMs) are increasingly becoming part of the software engineering workflow~\cite{ziegler2024measuring, hou2024large}. They are used to generate code~\cite{izadi2022codefill, lu2021codexglue}, explain unfamiliar APIs~\cite{hou2024large}, assist with debugging~\cite{Debin}, summarise programs~\cite{towardsCodeSum}, and support software maintenance tasks~\cite{hou2024large}. Their usefulness is not limited to conventional development settings: the same capabilities that allow LLMs to reason about code and natural language also make them relevant to cybersecurity~\cite{conceiccao2025evaluation}. In this domain, LLMs can assist with program understanding~\cite{gu2024cruxeval}, reverse engineering~\cite{shang2025binmetric}, vulnerability analysis~\cite{zhu2025cvebench}, and the automation of complex cyber workflows~\cite{conceiccao2025evaluation}.
 
-Security is a particularly high-impact setting for these models because software-security work often requires analysts to connect low-level technical evidence with higher-level understanding. A reverse engineer, for example, may need to infer the purpose of a binary function from decompiled code whose identifiers, comments, and original structure have been removed~\cite{Debin}. A security analyst may need to inspect large amounts of source code, trace execution behaviour, or reason about the consequences of a vulnerability~\cite{reverseEngineerProcess}. An autonomous cyber agent may need to combine planning, tool use and command-line interaction~\cite{zou2026ctfagent}. These are precisely the kinds of settings in which LLMs appear promising: they can process heterogeneous textual artefacts, generate explanations, and support iterative reasoning over code and system behaviour.
+Security is a particularly high-impact setting for these models because software security work often requires analysts to connect low-level technical evidence with higher-level understanding. A reverse engineer, for example, may need to infer the purpose of a binary function from decompiled code whose identifiers, comments, and original structure have been removed~\cite{Debin}. A security analyst may need to inspect large amounts of source code, trace execution behaviour, or reason about the consequences of a vulnerability~\cite{reverseEngineerProcess}. An autonomous cyber agent may need to combine planning, tool use and command-line interaction~\cite{zou2026ctfagent}. These are precisely the kinds of settings in which LLMs appear promising: they can process heterogeneous textual artefacts, generate explanations, and support iterative reasoning over code and system behaviour.
 
-At the same time, the use of LLMs in software engineering introduces security-relevant risks of its own. Models trained on large corpora of source code may memorise and reveal sensitive, proprietary, or otherwise unintended training data~\cite{hartmann2023sokmemorizationgeneralpurposelarge}. Models used as programming assistants may provide harmful technical guidance~\cite{ji2024beavertails}, generate vulnerable code~\cite{evalplus}, or assist with malicious software-engineering tasks~\cite{mozes2023usellmsillicitpurposes}. Even when used for benign development, code models may reproduce buggy patterns encountered during training~\cite{tambon2025bugs}, causing exposure to flawed code to influence their later behaviour. These risks are not peripheral to the use of LLMs in software engineering; they arise from the same properties that make the models useful, including their scale, their exposure to large code corpora, and their ability to generate plausible technical artefacts.
+At the same time, the use of LLMs in software engineering introduces security relevant risks of its own. Models trained on large corpora of source code may memorise and reveal sensitive, proprietary, or otherwise unintended training data~\cite{hartmann2023sokmemorizationgeneralpurposelarge}. Models used as programming assistants may provide harmful technical guidance~\cite{ji2024beavertails}, generate vulnerable code~\cite{evalplus}, or assist with malicious software engineering tasks~\cite{mozes2023usellmsillicitpurposes}. Even when used for benign development, code models may reproduce buggy patterns encountered during training~\cite{tambon2025bugs}, causing exposure to flawed code to influence their later behaviour. These risks are not peripheral to the use of LLMs in software engineering; they arise from the same properties that make the models useful, including their scale, their exposure to large code corpora, and their ability to generate plausible technical artefacts.
 
 This thesis is motivated by this dual role. LLMs are promising tools for security, but they are also systems that must themselves be examined from a security perspective. Treating these two perspectives separately gives an incomplete picture. Capability without risk analysis can lead to unsafe deployment, while risk analysis without understanding capability can miss the practical contexts in which harms emerge. The central argument of this thesis is therefore that LLMs for code and security must be studied through both lenses at once: as tools that can support security-relevant work, and as technical systems that introduce new privacy, safety, security, and reliability concerns.
 
@@ -53,9 +58,9 @@ One such risk is memorisation~\cite{alkaswan2023abuse, hu2022membership, mireshg
 A related reliability risk is that models may reproduce buggy or insecure code patterns encountered during training~\cite{yang2024unveiling, alkaswan2024traces}. If a model has been exposed to both buggy and fixed versions of a program, its later behaviour may be shaped by familiarity rather than correctness. This creates a problem for evaluation as well as deployment: benchmark performance may be influenced by training-data exposure, and generated code may reflect memorised errors rather than robust program understanding~\cite{tambon2025bugs, karmakar2022codex}.
 
 \subsection{Dual Use, Harmfulness, and Alignment}
-Software-security knowledge is inherently dual-use. A model that can explain vulnerabilities, automate reverse engineering steps, or support exploit development may assist defenders, but the same capabilities may also lower the barrier to misuse~\cite{mozes2023usellmsillicitpurposes, ji2024beavertails}. This creates a tension between usefulness and harmlessness. A model that refuses too broadly may be unsuitable for legitimate security research and software-engineering work, while a model that is overly permissive may provide actionable support for harmful activity~\cite{alkaswan2025code}.
+Software-security knowledge is inherently dual-use. A model that can explain vulnerabilities, automate reverse-engineering steps, or support exploit development may assist defenders, but the same capabilities may also lower the barrier to misuse~\cite{mozes2023usellmsillicitpurposes, ji2024beavertails}. A response is \emph{misaligned} when it is not aligned with human \emph{values}, which is different from human preference. In this thesis, we call a response \emph{harmful} when it gives a user actionable support for software-related harm, such as generating malware, bypassing protections, violating software licences, or assisting unfair and dangerous software-engineering practices. 
 
-General-purpose alignment criteria, such as helpfulness, honesty, and harmlessness (HHH)~\cite{askell2021general}, therefore require domain-specific interpretation in software engineering~\cite{ji2024beavertails}. Harmfulness in this domain is not limited to natural-language abuse or general unsafe advice. It includes generating malware, bypassing protections, violating software licences, or assisting unfair and dangerous software-engineering practices~\cite{alkaswan2025code}.
+General-purpose alignment criteria, such as helpfulness, honesty, and harmlessness (HHH)~\cite{askell2021general}, therefore require domain-specific interpretation in software engineering~\cite{ji2024beavertails}. Harmfulness in this domain is not limited to natural-language abuse or general unsafe advice.
 
 \section{Scope and Core Argument}
 The thesis is organised around two complementary perspectives. The first perspective, \emph{LLMs for Security}, examines how large language models can support realistic software-security tasks. This includes settings in which models are used to assist analysts, extend existing program-analysis workflows, or operate as components of more autonomous cyber systems. From this perspective, the central question is not merely whether LLMs can solve isolated benchmark problems, but how they can be adapted, evaluated, and understood in settings that resemble practical security work.
@@ -105,16 +110,15 @@ Having constructed a suitable evaluation setting, each chapter adapts one
 or more LLMs to the task and evaluates them under a set of structured
 research questions.
 
-In~\cref{ch:extending}, adaptation is achieved through fine-tuning.
+In~\Cref{ch:extending}, adaptation is achieved through fine-tuning.
 We apply the transfer-learning paradigm~\cite{wang2021codet5}. The evaluation follows standard code-summarisation practice~\cite{evaluationSummarization}.
 
-In~\cref{ch:deepred,ch:codered,ch:traces,ch:modelSee}, adaptation is achieved primarily through prompting rather than weight updates. In~\cref{ch:deepred}, LLMs are placed inside agentic scaffolding with tool access and a reflection-prompting mechanism~\cite{yao2022react,shinn2023reflexion}, evaluated inside full virtual-machine environments that isolate each agent run. In \Cref{ch:codered}, models are evaluated on a dataset of handwritten prompts. In~\cref{ch:traces,ch:modelSee}, models are prompted with prefixes of varying length, and completions are compared against held-out suffixes using exact-match and fuzzy-match metrics.
+In~\Cref{ch:deepred,ch:codered,ch:traces,ch:modelSee}, adaptation is achieved primarily through prompting rather than weight updates. In~\Cref{ch:deepred}, LLMs are placed inside agentic scaffolding with tool access and a reflection-prompting mechanism~\cite{yao2022react,shinn2023reflexion}, evaluated inside full virtual-machine environments that isolate each agent run. In \Cref{ch:codered}, models are evaluated on a dataset of handwritten prompts. In~\Cref{ch:traces,ch:modelSee}, models are prompted with prefixes of varying length, and completions are compared against held-out suffixes using exact-match and fuzzy-match metrics.
 
-\subsection{Comparitive Analysis of Models and Techniques}
+\subsection{Comparative Analysis of Models and Techniques}
 Each chapter evaluates multiple models, configurations, or techniques in order to characterise not just whether a capability or risk exists, but how it varies across model families, sizes, and adaptation choices. Model sets span open-weight and proprietary models, code-specific and general-purpose models, and different parameter scales, allowing the studies to situate individual results within a broader landscape.
 
-Where comparisons require human judgement, we establish inter-rater
-reliability before drawing conclusions. In both~\Cref{ch:codered} and~\cref{ch:deepred} we use multiple human raters to label model responses. Both chapters use the human-agreement baseline to validate automatic evaluators before scaling up. The human-derived labels were used to train and validate an automatic classifier in~\cref{ch:codered} and to validate an LLM judge in~\cref{ch:deepred}. In both cases this was to make large-scale comparison feasible.
+Where comparisons require human judgement, we establish inter-rater reliability before drawing conclusions. In both~\Cref{ch:codered} and~\Cref{ch:deepred} we use multiple human raters to label model responses. Both chapters use the human-agreement baseline to validate automatic evaluators before scaling up. The human-derived labels were used to train and validate an automatic classifier in~\Cref{ch:codered} and to validate an LLM judge in~\Cref{ch:deepred}. In both cases this was to make large-scale comparison feasible.
 
 \section{Chapters}
 In the first part of the thesis we examine~\emph{LLMs for Security}. We study how LLMs can be adapted and evaluated for security-relevant tasks that resemble practical workflows. In the second part of the thesis we examine the~\emph{Security of LLMs}.
@@ -149,7 +153,7 @@ In the first part of the thesis we examine~\emph{LLMs for Security}. We study ho
     \end{tabularx}
 \end{table}
 
-\section{Data sharing and research artefacts}
+\section{Data Sharing and Research Artefacts}
 Across chapters, we also contribute reusable research artefacts. These include datasets, benchmarks, evaluation scripts, model pipelines, and scoring procedures. Throughout the thesis, we chose to share these artefacts to help other researchers reproduce, compare, and extend the methods presented in this work. This is especially important in LLM research, where opaque training data, closed evaluation pipelines, and inconsistent benchmark practices often limit interpretability and cumulative progress. At the same time, artefact release in this domain must be handled responsibly. Several artefacts involve dual-use security tasks or sensitive data. 
 
 To support both accessibility and long-term availability, the artefacts are shared in two complementary forms. First, we provide easily accessible versions through commonly used platforms such as GitHub and Hugging Face, making the resources straightforward to inspect, reuse, and integrate into existing research workflows. Second, we preserve the artefacts through permanent archival services, such as Zenodo or Software Heritage, to ensure that the exact research materials remain available beyond the lifetime of any individual repository or platform. In \autoref{tab:research-artefacts} we list the artefacts per chapter.
@@ -187,10 +191,9 @@ To support both accessibility and long-term availability, the artefacts are shar
 
 \section{Origin of Chapters}
 This thesis is presented as a collection of research articles. 
-\Cref{ch:extending} to \cref{ch:modelSee} are self-contained and can be read independently. Each chapter contains its own introduction, background, related work, and conclusion sections. As a result, some overlap between chapters is unavoidable, particularly in the discussion of background concepts, related work, and methodological choices.
+\Cref{ch:extending} to \Cref{ch:modelSee} are self-contained and can be read independently. Each chapter contains its own introduction, background, related work, and conclusion sections. As a result, some overlap between chapters is unavoidable, particularly in the discussion of background concepts, related work, and methodological choices.
 
-The origin of each research chapter is summarised in \cref{tab:chapter-origins}. The author of this thesis is the first author of each article. 
-\Cref{ch:codered} and \cref{ch:deepred} were written in collaboration with BSc students. For these chapters, the student authors are listed alphabetically and contributed equally.
+The origin of each research chapter is summarised in \Cref{tab:chapter-origins}, the year column denotes when the experiments were conducted, which may differ from the year of publication. Because the models and techniques studied here evolve rapidly, the results reflect the state of the art at the time of the experiments and may be outdated. The author of this thesis is the first author of each article. \Cref{ch:codered} and \Cref{ch:deepred} were written in collaboration with BSc students. For these chapters, the student authors are listed alphabetically and contributed equally.
 
 The chapters have been edited only minimally compared to their published or accepted versions. The main changes concern formatting and presentation: figures and tables have been rerendered to fit the size and style of this thesis, references have been harmonised, and links to online resources have been replaced with permanent snapshots where possible.
 
@@ -199,24 +202,29 @@ The chapters have been edited only minimally compared to their published or acce
     % \footnotesize
     \caption{Origin of the research chapters included in this thesis.}
     \label{tab:chapter-origins}
-    \begin{tabularx}{\textwidth}{l|X}
+    \begin{tabularx}{\textwidth}{l|c|X}
         \toprule
-        \textbf{Chapter} & \textbf{Full reference} \\
+        \textbf{Chapter} & \textbf{Year} & \textbf{Full reference} \\
         \midrule
 
         \Cref{ch:extending}
+        & 2022
         & Ali Al-Kaswan, Toufique Ahmed, Maliheh Izadi, Anand Ashok Sawant, Premkumar Devanbu, and Arie van Deursen. 2023. Extending source code pre-trained language models to summarise decompiled binaries. In \emph{2023 IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)}. 260--271. \\
 
         \Cref{ch:deepred}
+        & 2026
         & Ali Al-Kaswan, Maksim Plotnikov, Maxim H\'{a}jek, Roland V\'{i}zner, Arie van Deursen, and Maliheh Izadi. 2026. Do agents dream of root shells? Partial-credit evaluation of LLM agents in Capture The Flag challenges. In \emph{AIWare 2026}. \\
 
         \Cref{ch:codered}
+        & 2024
         & Ali Al-Kaswan, Sebastian Deatc, Beg\"{u}m Ko\c{c}, Arie van Deursen, and Maliheh Izadi. 2025. Code Red! On the harmfulness of applying off-the-shelf large language models to programming tasks. \emph{Proceedings of the ACM on Software Engineering} 2, (FSE), 2477--2499. \\
 
         \Cref{ch:traces}
+        & 2023
         & Ali Al-Kaswan, Maliheh Izadi, and Arie van Deursen. 2024. Traces of memorisation in large language models for code. In \emph{Proceedings of the IEEE/ACM 46th International Conference on Software Engineering (ICSE)}. 1--12. \\
 
         \Cref{ch:modelSee}
+        & 2025
         & Ali Al-Kaswan, Claudio Spiess, Prem Devanbu, Arie van Deursen, and Maliheh Izadi. 2026. Model See, Model Do? Exposure-aware evaluation of bug-vs-fix preference in code LLMs. In \emph{2026 IEEE/ACM International Conference on Mining Software Repositories (MSR)}. \\
 
         \bottomrule

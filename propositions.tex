@@ -4,21 +4,12 @@
 %% sides equal and symmetrical.
 \geometry{twoside=false}
 \pagestyle{empty}
-\usepackage{fontspec}
-\RequirePackage{unicode-math}
-
-\setmainfont[Path = fonts/libertinus/, ItalicFont=libertinusserif-italic.otf, BoldFont=libertinusserif-bold.otf, BoldItalicFont=libertinusserif-bolditalic.otf]{libertinusserif-regular.otf}
-\setsansfont[Path = fonts/libertinus/, BoldFont=libertinussans-bold.otf, ItalicFont=libertinussans-italic.otf]{libertinussans-regular.otf}
-\setmathfont[Path = fonts/libertinus/]{libertinusmath-regular.otf}
-\setmonofont[Scale=MatchLowercase, Path=fonts/inconsolata/]{Inconsolata-Regular.ttf}
-%% The default style for text is Tahoma (sans-serif).
-%\renewcommand*\familydefault{\rmfamily}
 
 \begin{document}
 
 %% Specify the title and author of the thesis. This information will be used on
 %% both the English and Dutch side and in the metadata of the final PDF.
-\title{An Empirical Evaluation of Feedback-Driven \\Software Development}
+\title{A Dual Perspective on Large Language Models \\ for Code and Security}
 \author{Ali}{Al-Kaswan}
 
 \begin{center}
@@ -56,11 +47,30 @@ by
 
 \end{center}
 
-\bigskip
+\medskip
 
 \begin{enumerate}
-\item Most papers contain at least one statistical result that is wrong. [This
-  thesis]
+\item The growing use of AI weakens the link between a software artefact and the individuals who can explain its origin and rationale. [This thesis]
+
+\item In the age of AI, the balance between attackers and defenders will be determined less by raw model capability than by the capacity to govern its use.
+
+\item AI ethics are a vehicle for the imposition of cultural and political values under the appearance of technical neutrality.
+
+% \item As AI assumes cognitive tasks once thought to be distinctively human, philosophy stops being academic; questions of knowledge, agency, and responsibility become reality.
+
+\item When we increasingly delegate cognition to AI, we must decide which forms of understanding we are willing to stop cultivating.
+
+\item The central educational risk of AI is not plagiarism, but the accumulation of cognitive debt through habitual outsourcing of thought.
+
+\item Because speculative investment is flooding the AI field, the true cost of developing and deploying AI models is not yet passed on to consumers.
+
+\item Digital autonomy is a prerequisite for sovereignty. Countries that outsource critical IT infrastructure to foreign parties are trading that independence for convenience.
+
+\item The true social value of open-source AI lies in resisting a future in which meaningful access to AI is reserved for those who can afford it.
+
+\item As public resources and trust in science come under increasing pressure, scientists must become better at demonstrating their societal relevance.
+
+\item The environmental and social costs of AI are disproportionately borne by marginalised communities.
 \end{enumerate}
 
 \bigskip
@@ -70,75 +80,81 @@ by
 %% dictated by the promotieregelement.
 \begin{center}
 These propositions are regarded as opposable and defendable, and have been approved as such by the
-promotors prof.\ dr.\ A.\ van Deursen, dr.\ A.\ Zaidman, and dr.\ G.\ Gousios.
+promotors prof.\ dr.\ A.\ van Deursen and dr.\ M.\ Izadi
 \end{center}
 
-%% \clearpage
-%% {\selectlanguage{dutch}
+% \clearpage
+% {\selectlanguage{dutch}
 
-%% \begin{center}
+% \begin{center}
 
-%% {\Large\titlefont\bfseries Stellingen}
+% {\Large\titlefont\bfseries Stellingen}
 
-%% \bigskip
+% \medskip
 
-%% behorende bij het proefschrift
+% behorende bij het proefschrift
 
-%% \bigskip
+% \medskip
 
-%% %% Print the title.
-%% {\makeatletter
-%% \titlestyle\bfseries\large\@title
-%% \makeatother}
+% %% Print the title.
+% {\makeatletter
+% \titlestyle\bfseries\large\@title
+% \makeatother}
 
-%% %% Print the optional subtitle.
-%% {\makeatletter
-%% \ifx\@subtitle\undefined\else
-%%     \titlefont\titleshape\@subtitle
-%% \fi
-%% \makeatother}
+% %% Print the optional subtitle.
+% {\makeatletter
+% \ifx\@subtitle\undefined\else
+%     \titlefont\titleshape\@subtitle
+% \fi
+% \makeatother}
 
-%% \bigskip
+% \medskip
 
-%% door
+% door
 
-%% \bigskip
+% \medskip
 
-%% %% Print the full name of the author.
-%% \makeatletter
-%% {\large\titlefont\bfseries\@firstname\ {\titleshape\@lastname}}
-%% \makeatother
+% %% Print the full name of the author.
+% \makeatletter
+% {\large\titlefont\bfseries\@firstname\ {\titleshape\@lastname}}
+% \makeatother
 
-%% \end{center}
+% \end{center}
 
-%% \bigskip
-%% \bigskip
+% \begin{enumerate}
 
-%% \begin{enumerate}
+% \item Hoe meer AI wordt ingezet, hoe zwakker het verband wordt tussen een softwareartefact en de ontwikkelaars die de oorsprong en beweegredenen ervan kunnen uitleggen. [Dit proefschrift]
 
-%% \item Stelling 1.
-%% \item Stelling 2.
-%% \item Stelling 3.
-%% \item Stelling 4.
-%% \item Stelling 5.
-%% \item Stelling 6.
-%% \item Stelling 7.
-%% \item Stelling 8.
-%% \item Stelling 9.
-%% \item Stelling 10.
+% \item In het AI-tijdperk wordt de verhouding tussen aanvallers en verdedigers niet zozeer bepaald door hoe krachtig een model is, maar door hoe goed men het gebruik ervan kan sturen.
 
-%% \end{enumerate}
+% \item AI-ethiek dient vaak als instrument om culturele en politieke waarden op te leggen onder het mom van technische neutraliteit.
 
-%% \bigskip
-%% \bigskip
+% \item Wie het denken steeds vaker aan AI overlaat, moet kiezen welke kennis hij bereid is niet langer zelf te verwerven.
 
-%% %% Apart from the name and title of the supervisor, the following text is
-%% %% dictated by the promotieregelement.
-%% \begin{center}
-%% Deze stellingen worden opponeerbaar en verdedigbaar geacht en zijn als zodanig goedgekeurd door de promotoren prof.\ dr.\ A.\ van Deursen and dr.\ A.\ Zaidman.
-%% \end{center}
+% \item Het grootste onderwijsrisico van AI is niet plagiaat, maar de cognitieve schuld die zich opbouwt wanneer we het denken uit gewoonte uitbesteden.
 
-%% }
+% \item Zolang er speculatief in AI wordt geïnvesteerd, betalen consumenten de werkelijke prijs van het ontwikkelen en draaien van AI-modellen niet.
+
+% \item Zonder digitale autonomie is er geen soevereiniteit. Landen die hun kritieke IT-infrastructuur aan buitenlandse partijen overlaten, ruilen hun onafhankelijkheid in voor gemak.
+
+% \item De maatschappelijke waarde van open-bron AI schuilt in het voorkomen van een toekomst waarin AI alleen nog toegankelijk is voor wie het kan betalen.
+
+% \item Nu zowel publieke middelen als het vertrouwen in de wetenschap onder druk staan, moeten wetenschappers het maatschappelijk belang van hun werk beter uiteenzetten.
+
+% \item De ecologische en maatschappelijke lasten van AI worden voor een overgroot deel gedragen door gemarginaliseerde groepen.
+
+% \end{enumerate}
+
+% \bigskip
+% % \bigskip
+
+% %% %% Apart from the name and title of the supervisor, the following text is
+% %% %% dictated by the promotieregelement.
+% \begin{center}
+% Deze stellingen worden opponeerbaar en verdedigbaar geacht en zijn als zodanig goedgekeurd door de promotoren  prof.\ dr.\ A.\ van Deursen en dr.\ M.\ Izadi
+% \end{center}
+
+% }
 
 \end{document}
 

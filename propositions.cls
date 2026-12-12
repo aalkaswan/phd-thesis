@@ -72,11 +72,12 @@
     
     %% \RequirePackage{fourier}
     %% The style for titles is small caps.
-    \def\titlefont{\rmfamily}
+    \renewcommand*\familydefault{\sfdefault} \def\titlefont{\sffamily}
     \def\titleshape{\scshape}
     \def\titlestyle{\titlefont\titleshape\bfseries}
     \if@print
-        \def\headerstyle{\titlefont\titleshape\bfseries}
+        \def\headerstyle{\titlefont\titleshape}
+        %\def\headerstyle{\titlefont\titleshape\bfseries}
     \else
         \def\headerstyle{\titlefont\titleshape}
         \fi
@@ -86,17 +87,27 @@
     %% for monospace and Cambria for math.
     \RequirePackage{unicode-math}
 
-    \setmainfont[Path = fonts/libertinus/, ItalicFont=libertinusserif-italic.otf, BoldFont=libertinusserif-bold.otf, BoldItalicFont=libertinusserif-bolditalic.otf]{libertinusserif-regular.otf}
-    \setsansfont[Path = fonts/libertinus/, BoldFont=libertinussans-bold.otf, ItalicFont=libertinussans-italic.otf]{libertinussans-regular.otf}
+    \setmainfont[
+      Path = fonts/libertinus/,
+      BoldFont = libertinussans-bold.otf,
+      ItalicFont = libertinussans-italic.otf
+    ]{libertinussans-regular.otf}
+    
+    \setsansfont[
+      Path = fonts/libertinus/,
+      BoldFont = libertinussans-bold.otf,
+      ItalicFont = libertinussans-italic.otf
+    ]{libertinussans-regular.otf}
+    
     \setmathfont[Path = fonts/libertinus/]{libertinusmath-regular.otf}
     \setmonofont[Scale=MatchLowercase, Path=fonts/inconsolata/]{Inconsolata-Regular.ttf}
-    %% The default style for text is Tahoma (sans-serif).
-    %\renewcommand*\familydefault{\sfdefault}
-    %% The default style for titles is Bookman Old Style (serif).
-    \def\titlefont{\rmfamily}
+    
+    \renewcommand*\familydefault{\sfdefault}
+    \def\titlefont{\sffamily}
     \def\titleshape{}
     \if@print
-        \def\titlestyle{\titlefont\titleshape\bfseries}
+        \def\titlestyle{\titlefont\titleshape}
+        %\def\titlestyle{\titlefont\titleshape\bfseries}
     \else
         \def\titlestyle{\titlefont\titleshape}
     \fi

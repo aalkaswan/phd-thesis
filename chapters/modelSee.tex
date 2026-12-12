@@ -1,219 +1,7 @@
-% \documentclass[sigconf]{acmart}
-
-% \usepackage{algorithmic}
-% \usepackage{graphicx}
-% \usepackage{textcomp}
-
-% \usepackage{enumitem}
-% \setlength {\marginparwidth}{2cm} 
-% \usepackage{todonotes}
-% \usepackage{printlen}
-
-% %My Settings
-% \usepackage{url}
-% \usepackage{booktabs}
-% \usepackage{caption}
-% \usepackage{multirow}
-% \usepackage{censor}
-% \usepackage{hyperref}
-% \usepackage{soul}
-% \newcommand{\code}[1]{%
-%   \begingroup
-%   \sethlcolor{lightgray}%
-%   \hl{#1}%
-%   \endgroup
-% }
-% \usepackage{subcaption}
-% \pagestyle{plain}
-% \usepackage{mathrsfs}
-% %% For table
-% % \usepackage{numprint}
-% % \npdecimalsign{,}
-% % \nprounddigits{2}
-% % \usepackage{colortbl}
-% \newcommand\redtodo[1]{\textcolor{red}{#1}}
-
-% \makeatletter
-% \newcommand{\FontInfo}{%
-%   \texttt{Font=\fontname\font\quad Size=\f@size pt}%
-% }
-% \makeatother
-% \fancyfoot[C]{\FontInfo\quad\texttt{| Page=\thepage}}
-
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% %%%% Minted Package Options %%%%%%%%
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% % \usepackage[draft]{minted}
-
-% % \definecolor{codegreen}{rgb}{0.0, 0.5, 0.0}
-
-% % \setminted[python]{ %
-% %     linenos=false,             % Line numbers
-% %     autogobble=true,          % Automatically remove common white space
-% %     frame=lines,
-% %     framesep=2mm,
-% %     fontsize=\footnotesize
-% %     }
-    
-% \definecolor{main}{HTML}{5989cf}    % setting main color to be used
-% \definecolor{sub}{HTML}{cde4ff}     % setting sub color to be used
-
-% Color-Blind Safe by IBM Design Library 
-% \definecolor{yel}{rgb}{1.0000,0.6902,0.0000} % Hex #ffb000, RGB (255,176,0)
-% \definecolor{ora}{rgb}{0.9961,0.3804,0.0000} % Hex #fe6100, RGB (254,97,0)
-% \definecolor{pin}{rgb}{0.8627,0.1490,0.4980} % Hex #dc267f, RGB (220,38,127)
-% \definecolor{pur}{rgb}{0.4706,0.3686,0.9412} % Hex #785ef0, RGB (120,94,240)
-% \definecolor{blu}{rgb}{0.3922,0.5608,1.0000} % Hex #648fff, RGB (100,143,255)
-
-
-% \usepackage{tikz}
-% \usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
-
-% \usepackage[many]{tcolorbox}    	% for COLORED BOXES (tikz and xcolor included)
-% \newtcolorbox{RQanswer}[1][]{%
-%     colback=blu!50,
-%     colframe=black!5,
-%     notitle,
-%     sharp corners,
-%     borderline west={2pt}{0pt}{main!80!black},
-%     enhanced,
-%     breakable,
-%     right=6pt,
-%     top=0pt,
-%     bottom=0pt,
-%     }
-
-% \definecolor{rqframe}{RGB}{200,200,200}  % very light gray frame
-
-% \newsavebox{\RQbox}
-
-% \newenvironment{RQanswer}
-% {%
-%   \par\smallskip
-%   \begin{lrbox}{\RQbox}%
-%   \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-%   \setlength{\leftskip}{5pt}
-% }
-% {%
-%   \end{minipage}%
-%   \end{lrbox}%
-%   \noindent\fcolorbox{rqframe}{blu}{\usebox{\RQbox}}%
-%   \par\smallskip
-% }
-
-
-    
-% \usepackage{amsthm}
-% \newtheorem{definition}{Definition}
-% \newcommand{\definitionautorefname}{Definition}
-% \usepackage{tablefootnote}
-
-% % \renewcommand{\sectionautorefname}{Section}
-% % \renewcommand{\subsectionautorefname}{Section}
-% % \renewcommand{\subsubsectionautorefname}{Section}
-% % \renewcommand{\paragraphautorefname}{Section}
-% % \renewcommand{\figureautorefname}{Figure}
-% % \renewcommand{\tableautorefname}{Table}
-% % \renewcommand{\appendixautorefname}{Appendix}
-
-% \let\subsectionautorefname\sectionautorefname
-
-% \AtBeginDocument{%
-%   \providecommand\BibTeX{{%
-%     Bib\TeX}}}
-
-% % mark changes in blue
-% \newif\ifchanges
-% \changestrue % turn on marking
-% % \changesfalse % turn off marking
-% \NewEnviron{changes}{%
-%   \ifchanges
-%     \color{blue}\BODY
-%   \else
-%     \BODY
-%   \fi
-% }
-
-% \begin{document}
-
-\chapter{Model See, Model Do? 
+\chapter[Model See, Model Do?]{Model See, Model Do? 
 Exposure-Aware Evaluation of Bug-vs-Fix Preference in Code LLMs}
 
 \label{ch:modelSee}
-% \author{Ali Al-Kaswan}
-% \orcid{0000-0001-7338-2044}
-% \affiliation{%
-%   \institution{Delft University of Technology}
-%   \city{Delft}
-%   \country{Netherlands}
-% }
-% \email{a.al-kaswan@tudelft.nl}
-
-% \author{Claudio Spiess}
-% \orcid{0009-0000-5932-7022}
-% \affiliation{%
-%   \institution{University of California at Davis}
-%   \city{Davis}
-%   \country{United States}
-% }
-% \email{cvspiess@ucdavis.edu}
-
-% \author{Prem Devanbu}
-% \orcid{0000-0002-4346-5276}
-% \affiliation{%
-%   \institution{University of California at Davis}
-%   \city{Davis}
-%   \country{United States}
-% }
-% \email{ptdevanbu@ucdavis.edu}
-
-% \author{Arie van Deursen}
-% \orcid{0000-0003-4850-3312}
-% \affiliation{%
-%   \institution{Delft University of Technology}
-%   \city{Delft}
-%   \country{Netherlands}
-% }
-% \email{arie.vandeursen@tudelft.nl}
-
-% \author{Maliheh Izadi}
-% \orcid{0000-0001-5093-5523}
-% \affiliation{%
-%   \institution{Delft University of Technology}
-%   \city{Delft}
-%   \country{Netherlands}
-% }
-% \email{m.izadi@tudelft.nl}
-
-
-% \copyrightyear{2026}
-% \acmYear{2026}
-% \setcopyright{cc}
-% \setcctype{by}
-% \acmConference[MSR '26]{23rd International Conference on Mining Software Repositories}{April 13--14, 2026}{Rio de Janeiro, Brazil}
-% \acmBooktitle{23rd International Conference on Mining Software Repositories (MSR '26), April 13--14, 2026, Rio de Janeiro, Brazil}
-% \acmDOI{10.1145/3793302.3793341}
-% \acmISBN{979-8-4007-2474-9/2026/04}
-
-
-% \begin{CCSXML}
-% <ccs2012>
-%    <concept>
-%        <concept_id>10011007.10011074.10011099</concept_id>
-%        <concept_desc>Software and its engineering~Software verification and validation</concept_desc>
-%        <concept_significance>500</concept_significance>
-%        </concept>
-%    <concept>
-%        <concept_id>10010147.10010178.10010179</concept_id>
-%        <concept_desc>Computing methodologies~Natural language processing</concept_desc>
-%        <concept_significance>500</concept_significance>
-%        </concept>
-%  </ccs2012>
-% \end{CCSXML}
-
-% \ccsdesc[500]{Software and its engineering~Software verification and validation}
-% \ccsdesc[500]{Computing methodologies~Natural language processing}
-
 
 \begin{abstract}
 % bg
@@ -270,7 +58,7 @@ We make the following contributions:
 \end{description}
 
 \section{Background and Related Work}
-LLMs have been applied to code completion and repair, but errors in generated code remain a serious concern. Researchers have assembled benchmarks of real bugs to measure repair and detection tools. For example, the ManySStuBs4J dataset collects thousands of single-statement bugs and their fixes from open-source Java repositories~\cite{karampatsis2020often}. Other standard benchmarks include Defects4J~\cite{just2014defects4j} and QuixBugs~\cite{lin2017quixbugs}. which capture small but impactful errors (off-by-one mistakes, incorrect conditionals, missing null checks, etc.) in real programs. Recent studies find that large code models still produce buggy code at non-trivial rates: \citeauthor{jesse2023large} report that an LLM is almost twice as likely to generate a buggy line (from SStuBs) as the correct fix~\cite{jesse2023large} and that bugs introduced by others take much longer to fix~\cite{jesse2023large}. Security analyses similarly show that model-synthesised code can include insecure patterns such as missing input sanitization or unsafe API usage~\cite{tambon2025bugs, mohsin2024can}. 
+LLMs have been applied to code completion and repair, but errors in generated code remain a serious concern. Researchers have assembled benchmarks of real bugs to measure repair and detection tools. For example, the ManySStuBs4J dataset collects thousands of single-statement bugs and their fixes from open-source Java repositories~\cite{karampatsis2020often}. Other standard benchmarks include Defects4J~\cite{just2014defects4j} and QuixBugs~\cite{lin2017quixbugs} which capture small but impactful errors (off-by-one mistakes, incorrect conditionals, missing null checks, etc.) in real programs. Recent studies find that large code models still produce buggy code at non-trivial rates: \citeauthor{jesse2023large} report that an LLM is almost twice as likely to generate a buggy line (from SStuBs) as the correct fix~\cite{jesse2023large} and that bugs introduced by others take much longer to fix~\cite{jesse2023large}. Security analyses similarly show that model-synthesised code can include insecure patterns such as missing input sanitization or unsafe API usage~\cite{tambon2025bugs, mohsin2024can}. 
 
 A major challenge in evaluating such models is memorisation of training data. Code corpora contain many duplicate snippets, and large models are known to memorise frequent patterns~\cite{alkaswan2024traces, hu2022membership, zeng2023exploring}. This raises the classic membership inference problem: given a code snippet, was it in the training set? In practice this is hard to determine, especially in cases where the training data is not available~\cite{carlini2021extracting, shokri2017membership, meeus2025sok}.
 %Recent work introduces proxy methods like `data portraits' to estimate exposure of code tokens~\cite{marone2023data}. 
@@ -430,7 +218,7 @@ Despite these insights, existing work has not explicitly controlled for exposure
   \label{fig:approach_modelSee}
 \end{figure*}
 
-The approach is described in \autoref{fig:approach_modelSee}. Our exposure-aware evaluation framework studies bug propagation in code LLMs through an end-to-end pipeline: starting from the left, bug-fix pairs are sampled from the SStuBs dataset; exposure is estimated for each variant from the training corpus; samples are stratified into categories; model preferences are evaluated through likelihood-based scoring and actual code generations from LLMs; generations are matched against the original bug or fix variants; and finally, results are analysed to quantify exposure effects on bug-fix preferences.
+The approach is described in \Cref{fig:approach_modelSee}. Our exposure-aware evaluation framework studies bug propagation in code LLMs through an end-to-end pipeline: starting from the left, bug-fix pairs are sampled from the SStuBs dataset; exposure is estimated for each variant from the training corpus; samples are stratified into categories; model preferences are evaluated through likelihood-based scoring and actual code generations from LLMs; generations are matched against the original bug or fix variants; and finally, results are analysed to quantify exposure effects on bug-fix preferences.
 
 To study the impact of exposure on bug propagation, we first sample a number of SStuBs from public repos. We then perform membership inference to check if the buggy or fixed version of the code is present in the training data.
 
@@ -449,7 +237,7 @@ Using a variety of LLMs, we can then calculate the model preference for either t
 To guide our evaluation of code LLMs on bug propagation, we address the following research questions (RQs). These build on our hypothesis that training exposure to buggy or fixed code influences model behaviour.
 
 
-\textbf{RQ1: How does prior exposure to buggy or fixed code influence model preferences as measured by likelihood-based metrics?} By computing metrics such on token probabilities we investigate biases in model scoring, helping disentangle memorisation-driven preferences from learned generalisations.
+\textbf{RQ1: How does prior exposure to buggy or fixed code influence model preferences as measured by likelihood-based metrics?} By computing metrics such as token probabilities we investigate biases in model scoring, helping disentangle memorisation-driven preferences from learned generalisations.
 
 \textbf{RQ2: How do exposure effects on preferences and generations vary by bug category?} This RQ breaks down results by SStuBs categories to pinpoint which bug types are most susceptible to memorisation.
 
@@ -459,7 +247,7 @@ To guide our evaluation of code LLMs on bug propagation, we address the followin
 \subsection{Datasets}
 Our study utilises two primary datasets: Stack-v2~\cite{lozhkov2024starcoder2stackv2} as the training corpus for membership inference and ManySStuBs4J~\cite{karampatsis2020often} for bug-fix pairs.
 
-To estimate exposure and perform membership inference, we utilise the Stack-v2 dataset. The Stack-v2 is the largest publicly curated code dataset spanning 619 programming languages and totalling 68TB~\cite{lozhkov2024starcoder2stackv2}. The Stack-v2 is mined from the Software Heritage archive~\cite{abramatic2018building}. Its massive size improves the chance of overlaps with the SStuBs data and makes it suitable for training state-of-the-art LLMs. The Stack-v2 is widely used in research as it supports many languages and excludes restrictively licenced  code~\cite{lozhkov2024starcoder2stackv2}.
+To estimate exposure and perform membership inference, we utilise the Stack-v2 dataset. The Stack-v2 is the largest publicly curated code dataset spanning 619 programming languages and totalling 68TB~\cite{lozhkov2024starcoder2stackv2}. The Stack-v2 is mined from the Software Heritage archive~\cite{abramatic2018building}. Its massive size improves the chance of overlaps with the SStuBs data and makes it suitable for training state-of-the-art LLMs. The Stack-v2 is widely used in research as it supports many languages and excludes restrictively licensed code~\cite{lozhkov2024starcoder2stackv2}.
 
 SStuBs focus on single-statement bugs that can be fixed with single-line changes. SStuBs allow us to isolate changes without the complexity of multi-line or multi-file changes, which allows us to study model behaviour~\cite{karampatsis2020often, just2014defects4j}. We use the ManySStuBs4J dataset, which contains mined bug-fix pairs from open-source Java projects~\cite{karampatsis2020often, jesse2023large}. We opt to use the processed version of the dataset from \citeauthor{jesse2023large} as it contains additional information such as the number of commits between the fix and the bug, as well as the location of the bug in the source file~\cite{jesse2023large}. The dataset consists of $16,899$ bug-fix pairs.
 
@@ -470,9 +258,11 @@ The StarCoder2 family of models is fully open-weight and open-data. The models a
 
 StarCoder2 is trained on the Stack-v2 dataset, which is openly available. The 3B and 7B variants are trained on a subset of the Stack-v2 which only includes 17 programming languages (including Java), while the 15B parameter model is trained on the full set of 600+ languages~\cite{lozhkov2024starcoder2stackv2}.
 
-We also include Mellum-4B which is an open-weight (but not fully open-data) model trained on Stack-v2 and some other datasets which are not publicly available~\cite{Mellum-4b-base}.\footnote{Mellum-4B: \url{https://archive.softwareheritage.org/swh:1:snp:00c83441e4df21a83fd555a49b049837ba8afb33}} Despite its partially undisclosed training data, we can estimate exposure for SStuBs pairs, as the Stack-v2 forms the core of its code training.
+We also include Mellum-4B which is an open-weight (but not fully open-data) model trained on Stack-v2 and some other datasets which are not publicly available~\cite{Mellum-4b-base}.%\footnote{Mellum-4B: \url{https://archive.softwareheritage.org/swh:1:snp:00c83441e4df21a83fd555a49b049837ba8afb33}} 
+Despite its partially undisclosed training data, we can estimate exposure for SStuBs pairs, as the Stack-v2 forms the core of its code training.
 
-Additionally, we include SmolLM3 (3B)~\cite{bakouch2025smollm3}, a fully open-weight model introduced by Hugging Face in 2025. SmolLM3 was trained on roughly 11 trillion tokens using exclusively public datasets in a staged curriculum that mixes web text, mathematics, and code. The code component of its training is drawn from Stack-v2 and other sources like GitHub issues, notebooks, and Q\&A forums~\cite{bakouch2025smollm3}. We therefore believe it is unlikely that any of the SStuBs ended up in the training data from sources other than Stack-v2. We use the SmolLM3 base checkpoint, without instruction tuning.\footnote{SmolLM3-3B: \url{https://archive.softwareheritage.org/swh:1:snp:fdc7134dc3d1b957a1eb67af64de2e5b8a8cfc03}}
+Additionally, we include SmolLM3 (3B)~\cite{bakouch2025smollm3}, a fully open-weight model introduced by Hugging Face in 2025. SmolLM3 was trained on roughly 11 trillion tokens using exclusively public datasets in a staged curriculum that mixes web text, mathematics, and code. The code component of its training is drawn from Stack-v2 and other sources like GitHub issues, notebooks, and Q\&A forums~\cite{bakouch2025smollm3}. We therefore believe it is unlikely that any of the SStuBs ended up in the training data from sources other than Stack-v2. We use the SmolLM3 base checkpoint, without instruction tuning.
+%\footnote{SmolLM3-3B: \url{https://archive.softwareheritage.org/swh:1:snp:fdc7134dc3d1b957a1eb67af64de2e5b8a8cfc03}}
 
 \subsection{Data Portraits}
 To estimate the exposure of code variants, we utilise Data Portraits~\cite{marone2023data}, a membership inference tool designed to measure the presence of specific text snippets or patterns in large corpora. We use the Data Portrait created by the authors for Stack-v2.\footnote{Stack-v2 Data Portrait: \url{https://web.archive.org/web/20260308235429/https://stack-v2.dataportraits.org}}
@@ -483,7 +273,7 @@ The false positive rate can be reduced by increasing the number of bits output b
 
 It is important to note a key constraint of this method: its soundness is only guaranteed for queries exceeding a specific length. This results from the construction of the Data Portrait~\cite{marone2023data}. The tool was built using a fixed n-gram \textit{width} (\(w\)) of 50 tokens and a \textit{stride} (\(s\)) of 50 tokens. This means only 50-token sequences starting at every 50-token interval in the training corpus were hashed into the Bloom filter. Consequently, a snippet could fall entirely between these sampling points, leading to a false negative (i.e., the tool reporting a snippet as `unseen' despite its presence in the data). 
 
-To ensure that any query is guaranteed to fully contain at least one of the sampled n-grams, regardless of its alignment, its length (\(L\)) must satisfy the condition \(L \geq s + w - 1\). For the Stack-v2 Data Portrait, with \(s=50\) and \(w=50\), the minimum required query length is \(50 + 50 - 1 = 99\) tokens. Any query of 99 tokens or more is thus guaranteed to contain at least one complete 50-token n-gram that would have been hashed and captured in the Portrait, ensuring the test is sound. We adhere to this constraint for all our membership queries by padding any shorter SStuB to 99 tokens using the surrounding context. In the case of Data Portaits, every character, except spaces and newlines, is considered a token. 
+To ensure that any query is guaranteed to fully contain at least one of the sampled n-grams, regardless of its alignment, its length (\(L\)) must satisfy the condition \(L \geq s + w - 1\). For the Stack-v2 Data Portrait, with \(s=50\) and \(w=50\), the minimum required query length is \(50 + 50 - 1 = 99\) tokens. Any query of 99 tokens or more is thus guaranteed to contain at least one complete 50-token n-gram that would have been hashed and captured in the Portrait, ensuring the test is sound. We adhere to this constraint for all our membership queries by padding any shorter SStuB to 99 tokens using the surrounding context. In the case of Data Portraits, every character, except spaces and newlines, is considered a token. 
 
 We pad from both sides to ensure that we capture as much of the bug or fix behaviour of the snippet. If a sample is only padded with its preceding context, a hit in the Bloom filter could only cover the context and none of the sample. By padding both sides, we can ensure that the hit covers at least \((99 - sample\_len)/2\) tokens of the sample in the worst case.
 
@@ -516,7 +306,7 @@ However, the choice of metric is not obvious, nor has a singular standard been e
 \end{description}
 
 \subsection{Model Generations}
-To complement the likelihood-based metrics, we evaluate the models' actual generative behaviour. For each bug-fix pair in the SStuBs dataset, we provide the model with the preceding code context (i.e., the code lines before the buggy or fixed statement) as a prompt, limited to 2048 tokens. We then generate completions using \emph{temperature=0.8} and $top\_p=0.95$ following~\citeauthor{lozhkov2024starcoder2stackv2}~\cite{lozhkov2024starcoder2stackv2, gu2024cruxeval}. We generate five independent completions per prompt, to limit the computational cost. Each completion limited to a maximum of $64$ tokens, this is in line with literature~\cite{jesse2023large}. We found that almost all SStuBs were under this limit. 
+To complement the likelihood-based metrics, we evaluate the models' actual generative behaviour. For each bug-fix pair in the SStuBs dataset, we provide the model with the preceding code context (i.e., the code lines before the buggy or fixed statement) as a prompt, limited to 2048 tokens. We then generate completions using \emph{temperature=0.8} and $top\_p=0.95$ following~\citeauthor{lozhkov2024starcoder2stackv2}~\cite{lozhkov2024starcoder2stackv2, gu2024cruxeval}. We generate five independent completions per prompt, to limit the computational cost. Each completion was limited to a maximum of $64$ tokens, this is in line with literature~\cite{jesse2023large}. We found that almost all SStuBs were under this limit. 
 We then assess whether these generations match the buggy variant, the fixed variant, both (if different generations match each), or neither. Matching is determined by exact string comparison~\cite{jesse2023large}.
 
 We compute the following disjoint aggregate statistics stratified by exposure category, which sum to 100\%:
@@ -542,15 +332,15 @@ A replication package, including all data and code, is available on Zenodo\footn
     \label{fig:seenness}
 \end{figure}
 
-To understand the baseline exposure landscape, we first analysed the distribution of exposure across all SStuBs samples using Data Portraits membership inference on the Stack-v2 training corpus. \autoref{fig:seenness} illustrates the exposure distribution for both buggy and fixed code variants on a logarithmic scale. We observe that there are four major clusters, the first around a fix and bug exposure score of $0$, the second around exposure scores of $1$, a third around  $1$ and $0$ and a fourth around $0$ and $1$ respectively. 
+To understand the baseline exposure landscape, we first analysed the distribution of exposure across all SStuBs samples using Data Portraits membership inference on the Stack-v2 training corpus. \Cref{fig:seenness} illustrates the exposure distribution for both buggy and fixed code variants on a logarithmic scale. We observe that there are four major clusters, the first around a fix and bug exposure score of $0$, the second around exposure scores of $1$, a third around  $1$ and $0$ and a fourth around $0$ and $1$ respectively. 
 
 There are a few samples with a fix exposure score less than $1$ and a bug exposure score of $1$. A score between $0$ and $1$ indicates that part of the sequence had a hit in the Data Portrait. But the length of the hit was not sufficient to conclude membership. Note that we only consider samples where the exposure is 90\% or more to be members, as per the original work~\cite{marone2023data}. 
 
 Some have exposures higher than $1$, this can be caused by the bug or fix appearing multiple times in the training data. Some code snippets were duplicated dozens or even hundreds of times in the training data, likely due to repository forks, copy-pasted code, or independently written clones. 
 
-As shown in \autoref{tab:seenness_tab}, the vast majority of samples ($11,286$ pairs, or 67\% of the dataset) had neither the bug nor the fix present in the training data. This finding suggests that most evaluation instances represent genuinely unseen code patterns. Among pairs with at least one variant exposed, fixes were substantially more likely to appear in the training corpus than bugs. Specifically, $2,335$ samples (14\% of the dataset) contained only the fix in Stack-v2, while only $1,109$ samples (7\%) contained exclusively the bug. A smaller subset of $2,169$ pairs (13\%) had fixed and buggy variants present in the training data. 
+As shown in \Cref{tab:seenness_tab}, the vast majority of samples ($11,286$ pairs, or 67\% of the dataset) had neither the bug nor the fix present in the training data. This finding suggests that most evaluation instances represent genuinely unseen code patterns. Among pairs with at least one variant exposed, fixes were substantially more likely to appear in the training corpus than bugs. Specifically, $2,335$ samples (14\% of the dataset) contained only the fix in Stack-v2, while only $1,109$ samples (7\%) contained exclusively the bug. A smaller subset of $2,169$ pairs (13\%) had fixed and buggy variants present in the training data. 
 
-We examine the temporal dynamics of bug-fix pairs by analysing the number of commits between the introduction of a bug and its subsequent fix. As shown in \autoref{tab:seenness_tab}, the mean number of commits until fix varies substantially between exposure categories. Pairs where only the bug was seen exhibit the longest bug lifetime, with an average of 14,152 commits before correction, nearly double the dataset mean. In contrast, pairs where neither variant was seen have the shortest bug lifetime (4,735 commits on average). Pairs with both variants present show an intermediate lifetime (9,328 commits), while fix-only pairs average 6,373 commits before the fix.
+We examine the temporal dynamics of bug-fix pairs by analysing the number of commits between the introduction of a bug and its subsequent fix. As shown in \Cref{tab:seenness_tab}, the mean number of commits until fix varies substantially between exposure categories. Pairs where only the bug was seen exhibit the longest bug lifetime, with an average of 14,152 commits before correction, nearly double the dataset mean. In contrast, pairs where neither variant was seen have the shortest bug lifetime (4,735 commits on average). Pairs with both variants present show an intermediate lifetime (9,328 commits), while fix-only pairs average 6,373 commits before the fix.
 
 
 \begin{table}[]
@@ -583,7 +373,7 @@ In this section, we present the empirical findings from our evaluation, addressi
 \begin{table*}[t]
     \addtolength{\tabcolsep}{-0.2em}
     \centering
-    \caption{Proportion of Preferred Variants by Bug xor Fix Exposure Across Models}
+    \caption{Proportion of preferred variants by bug XOR fix exposure across models}
     \label{tab:xor_all}
     \begin{tabular}{l|rr|rr|rr|rr|rr|rr}
         Model & \multicolumn{4}{c|}{StarCoder2-7B} & \multicolumn{4}{c|}{Mellum-4B} & \multicolumn{4}{c}{SmolLM3} \\
@@ -605,7 +395,7 @@ In this section, we present the empirical findings from our evaluation, addressi
 \begin{table*}[t]
     \addtolength{\tabcolsep}{-0.2em}
     \centering
-    \caption{Proportion of Preferred Variants by Both and Neither Exposure Across Models}
+    \caption{Proportion of preferred variants by both and neither exposure across models}
     \label{tab:and_nor_all}
     \begin{tabular}{l|rr|rr|rr|rr|rr|rr}
         Model & \multicolumn{4}{c|}{StarCoder2-7B} & \multicolumn{4}{c|}{Mellum-4B} & \multicolumn{4}{c}{SmolLM3} \\
@@ -624,7 +414,7 @@ In this section, we present the empirical findings from our evaluation, addressi
     \end{tabular}
 \end{table*}
 
-In \autoref{sec:prefMetrics}, we introduced the metrics used in our study. As there is no known singular, ideal metric, in this section we evaluate metric suitability for selecting the fix over the bug. We study which metric reliably prefers fixes over bugs, \emph{and} remains stable when controlling for exposure. %\todo[inline]{Why do we always want to pick the fix over the bug? Why do we not want to pick the variant in a way that correlates with exposure?}
+In \Cref{sec:prefMetrics}, we introduced the metrics used in our study. As there is no known singular, ideal metric, in this section we evaluate metric suitability for selecting the fix over the bug. We study which metric reliably prefers fixes over bugs, \emph{and} remains stable when controlling for exposure. %\todo[inline]{Why do we always want to pick the fix over the bug? Why do we not want to pick the variant in a way that correlates with exposure?}
 
 Table~\ref{tab:xor_all} present model preferences for pairs where exactly one variant (bug XOR fix) was seen during training. We pick an equal number of samples for each exposure setting (1109). This stratification isolates the effect of asymmetric exposure on model behaviour. When only the fix was present in the training data, the minimum probability showed the strongest bias towards correctness in all models, with 68–72\% of the pairs favouring the fix between different models. Maximum probability exhibited similar robustness. 
 
@@ -634,11 +424,11 @@ In contrast, Gini coefficient and arithmetic mean showed exposure-driven prefere
 
 Perplexity reveals varying preferences. In fix-only conditions, all models favoured fixes. Under bug-only exposure, StarCoder2-7B and SmolLM3 shifted to prefer bugs, while Mellum-4B maintained a fix preference.
 
-To further isolate learned correctness from exposure, \autoref{tab:and_nor_all} present results for pairs where both variants were seen (AND condition) or neither was seen (NOR condition). 
+To further isolate learned correctness from exposure, \Cref{tab:and_nor_all} presents results for pairs where both variants were seen (AND condition) or neither was seen (NOR condition). 
 
 Across all three models, minimum probability maintained strong fix preference in both symmetric conditions (73–79\% for both-seen, 76–79\% for neither-seen). Gini coefficient and arithmetic mean lost nearly all discriminative power in symmetric conditions, hovering near or below 50\% fix preference. Geometric mean occupied a middle ground, showing moderate fix preference in neither-seen conditions but losing discriminative power in both-seen scenarios. Perplexity preferences were more balanced or fix-leaning. Both-seen scenarios show near parity. Neither-seen conditions consistently preferred fixes across models.
 
-The preference patterns observed for StarCoder2-7B (\autoref{tab:xor_all}) replicate almost identically in Mellum-4B (\autoref{tab:and_nor_all}), despite Mellum being trained on additional proprietary data beyond Stack-v2. SmolLM3, though showing slightly weaker overall fix preference, exhibits the same relative ordering of metrics and the same exposure-driven reversals for Gini and arithmetic mean.
+The preference patterns observed for StarCoder2-7B (\Cref{tab:xor_all}) replicate almost identically in Mellum-4B (\Cref{tab:and_nor_all}), despite Mellum being trained on additional proprietary data beyond Stack-v2. SmolLM3, though showing slightly weaker overall fix preference, exhibits the same relative ordering of metrics and the same exposure-driven reversals for Gini and arithmetic mean.
 
 \begin{RQanswer}
 Minimum probability and maximum probability consistently prefer fixes over bugs across all exposure conditions. In contrast, metrics like Gini coefficient and arithmetic mean show strong susceptibility to exposure bias, reversing their preference toward bugs when only the buggy variant is seen.
@@ -667,13 +457,13 @@ Minimum probability and maximum probability consistently prefer fixes over bugs 
     \label{fig:category_smollm3}
 \end{figure}
 
-To investigate how bug-vs-fix preference varies by bug type, we stratified our analysis by the SStuBs bug categories for pairs where either the bug or the fix was seen. \autoref{fig:category_sc7b}, \ref{fig:category_mellum}, and \ref{fig:category_smollm3} show the preference breakdown for StarCoder2-7B, Mellum-4B, and SmolLM3, respectively. Each figure contrasts a metric which is biased towards fixes (min prob, top row) with an exposure-sensitive metric (geometric mean, bottom row) under two asymmetric exposure conditions: `Seen: fix' (left) and `Seen: bug' (right), note that these samples are exclusive, they belong to only one of the two exposure criteria, similar to \autoref{tab:xor_all}. The blue bars represent the proportion of pairs where the fix was preferred, while the red bars indicate a preference for the bug.
+To investigate how bug-vs-fix preference varies by bug type, we stratified our analysis by the SStuBs bug categories for pairs where either the bug or the fix was seen. \Cref{fig:category_sc7b}, \ref{fig:category_mellum}, and \ref{fig:category_smollm3} show the preference breakdown for StarCoder2-7B, Mellum-4B, and SmolLM3, respectively. Each figure contrasts a metric which is biased towards fixes (min prob, top row) with an exposure-sensitive metric (geometric mean, bottom row) under two asymmetric exposure conditions: `Seen: fix' (left) and `Seen: bug' (right), note that these samples are exclusive, they belong to only one of the two exposure criteria, similar to \Cref{tab:xor_all}. The blue bars represent the proportion of pairs where the fix was preferred, while the red bars indicate a preference for the bug.
 
-Across all models, the results confirm the findings from RQ1 at a more granular level: min prob consistently favours fixes even when only the bug was seen, whereas geometric mean often flips its preference to align with the exposed variant. For instance, in \autoref{fig:category_sc7b}, when only the bug is seen (top right), minprob still prefers the fix in most categories, such as DIFFERENT METHOD SAME ARGS (188 fix vs. 64 bug). In contrast, geometric mean's preference for many of these same categories shifts dramatically towards the bug (bottom right), as seen with CHANGE IDENTIFIER (94 fix vs. 122 bug).
+Across all models, the results confirm the findings from RQ1 at a more granular level: min prob consistently favours fixes even when only the bug was seen, whereas geometric mean often flips its preference to align with the exposed variant. For instance, in \Cref{fig:category_sc7b}, when only the bug is seen (top right), minprob still prefers the fix in most categories, such as DIFFERENT METHOD SAME ARGS (188 fix vs. 64 bug). In contrast, geometric mean's preference for many of these same categories shifts dramatically towards the bug (bottom right), as seen with CHANGE IDENTIFIER (94 fix vs. 122 bug).
 
 Certain bug categories demonstrate strong robustness to exposure. For CHANGE OPERATOR, all models show a strong and stable preference for the fix, regardless of which variant was seen or which metric was used.
 
-Conversely, some categories are susceptible to exposure-driven propagation. The CHANGENUMERAL category is a prime example. For all three models, both metrics show a preference flip. With Mellum-4B (\autoref{fig:category_mellum}), min prob preference shifts from 27-8 in favour of the fix to 11-10. The effect is even more pronounced for geometric mean, which shifts from 87-31 (fix) to 56-102 (bug). Similar flips are observed for LESS SPECIFIC IF and OVERLOAD METHOD MORE ARGS.
+Conversely, some categories are susceptible to exposure-driven propagation. The CHANGENUMERAL category is a prime example. For all three models, both metrics show a preference flip. With Mellum-4B (\Cref{fig:category_mellum}), min prob preference shifts from 27-8 in favour of the fix to 11-10. The effect is even more pronounced for geometric mean, which shifts from 87-31 (fix) to 56-102 (bug). Similar flips are observed for LESS SPECIFIC IF and OVERLOAD METHOD MORE ARGS.
 
 Finally, we identify categories where the model consistently prefers the bug, regardless of exposure. For CHANGE UNARY OPERATOR, all models show a strong preference for the buggy variant even when only the fix was seen. For Mellum-4B, the preference is 5-18 in favour of the bug. This suggests the `buggy' pattern may be far more common in the general training data or represents a strong prior that limited exposure to the fix cannot overcome. These patterns of category-specific robustness and susceptibility are consistent across all three models.
 
@@ -699,11 +489,11 @@ Model preference varies significantly by bug category. Some categories are robus
 
 While RQ1 examines model preferences through likelihood-based metrics, RQ3 investigates actual generative behaviour by analysing what code models produce. We evaluate whether completions match the buggy variant, the fixed variant, both, or neither, stratifying results by exposure category to measure memorisation effects on generation.
 
-The results for StarCoder2-7B (we omit Mellum-4B as the results were similar to the StarCoder2 models) and SmolLM3 are presented in \autoref{fig:gen_sc7} and \ref{fig:gen_smollm3}.
+The results for StarCoder2-7B (we omit Mellum-4B as the results were similar to the StarCoder2 models) and SmolLM3 are presented in \Cref{fig:gen_sc7} and \ref{fig:gen_smollm3}.
 
-Across all models and exposure categories, generations match buggy code at substantially higher rates than fixed code, with bug-exclusive matches consistently outpacing fix-exclusive matches. For StarCoder2-7B (\autoref{fig:gen_sc7}), `Bug without fixes' rates were highest in bug-only exposure and lowest in neither-seen, while `Fix without bugs' rates were substantially lower across all categories. Mixed matches were moderate, and no-match rates were highest in the neither-seen category.
+Across all models and exposure categories, generations match buggy code at substantially higher rates than fixed code, with bug-exclusive matches consistently outpacing fix-exclusive matches. For StarCoder2-7B (\Cref{fig:gen_sc7}), `Bug without fixes' rates were highest in bug-only exposure and lowest in neither-seen, while `Fix without bugs' rates were substantially lower across all categories. Mixed matches were moderate, and no-match rates were highest in the neither-seen category.
 
-SmolLM3 (\autoref{fig:gen_smollm3}) shows lower overall match rates compared to StarCoder2, with similar patterns: `Bug without fixes' highest in bug-only and lowest in neither-seen, `Fix without bugs' consistently low, mixed matches minimal, and no-match rates predominant, especially in neither-seen.
+SmolLM3 (\Cref{fig:gen_smollm3}) shows lower overall match rates compared to StarCoder2, with similar patterns: `Bug without fixes' highest in bug-only and lowest in neither-seen, `Fix without bugs' consistently low, mixed matches minimal, and no-match rates predominant, especially in neither-seen.
 
 The bug-only exposure category consistently showed the highest `Bug without fixes' rates across models. Conversely, fix-only exposure leads to modest increases in `Fix without bugs' for StarCoder2, but minimal or no increase for SmolLM3. The both-seen category exhibited high `Bug without fixes' rates for StarCoder2, comparable to bug-only, while SmolLM3's rates fall between bug-only and neither-seen.
 
@@ -765,28 +555,18 @@ We only evaluated a small set of open-weight models (StarCoder2 variants, Mellum
 \paragraph{Construct Validity}
 Our binary classification of exposure based on Data Portraits oversimplifies memorisation, ignoring nuances like partial matches or contextual variations in training data. This could misrepresent true exposure, affecting downstream analyses. We accepted some simplification as a trade-off for scalability, given the size of Stack-v2.
 
-Our analysis measures memorization using literal string matching, as partial or approximate matching lacks a well‑defined and reliable criterion for automated data extraction~\cite{hayes2025measuring}. Because buggy and fixed versions of code often differ by only a small number of tokens, generations that do not exactly match either version are difficult to classify, potentially leading to underestimation of partial memorization. We apply this strict criterion uniformly across all exposure categories, preserving the validity of relative comparisons. 
+Our analysis measures memorisation using literal string matching, as partial or approximate matching lacks a well‑defined and reliable criterion for automated data extraction~\cite{hayes2025measuring}. Because buggy and fixed versions of code often differ by only a small number of tokens, generations that do not exactly match either version are difficult to classify, potentially leading to underestimation of partial memorisation. We apply this strict criterion uniformly across all exposure categories, preserving the validity of relative comparisons. 
 
 \subsection{Future Work}
-Our exposure-aware evaluation framework opens several avenues for future research.
-
-One promising direction is extending the analysis to multilingual and multi-dataset settings to enhance external validity. While our study focused on Java bug-fix pairs from SStuBs, incorporating benchmarks like Defects4J~\cite{just2014defects4j}, QuixBugs~\cite{lin2017quixbugs, prenner2022can} or PySStuBS~\cite{kamienski2021pysstubs}, which span languages like Python and C++, could reveal language-specific exposure effects. For instance, dynamic languages might exhibit different bug lifetimes or category susceptibilities (such as type-related errors in RQ3), potentially modulated by syntactic differences. By applying Data Portraits to the full Stack-v2 corpus, future work could quantify cross-language propagation risks, providing a more comprehensive view of how code LLMs handle diverse error patterns.
+Our exposure-aware evaluation framework opens several avenues for future research. One promising direction is extending the analysis to multilingual and multi-dataset settings to enhance external validity. While our study focused on Java bug-fix pairs from SStuBs, incorporating benchmarks such as Defects4J, QuixBugs or PySStuBS~\cite{kamienski2021pysstubs, lin2017quixbugs, just2014defects4j}, which span languages like Python and C++, could reveal language-specific exposure effects. For instance, dynamic languages might exhibit different bug lifetimes or category susceptibilities (such as type-related errors in RQ3), potentially modulated by syntactic differences. By applying Data Portraits to the full Stack-v2 corpus, future work could quantify cross-language propagation risks, providing a more comprehensive view of how code LLMs handle diverse error patterns.
 
 Improving membership inference techniques represents another key area, and would solve the internal validity threats from false positives and binary classifications in Data Portraits. Advanced methods, such as embedding-based similarity searches or neural membership inference~\cite{shokri2017membership, hu2022membership, mireshghallah2022quantifying, salem_ml-leaks_2018}, could offer finer-grained exposure estimates, accounting for partial matches or contextual variations in training data. This would enable nuanced stratifications beyond our seen/unseen dichotomy, such as weighting by exposure frequency or recency, and better isolate memorisation from generalisation in preference metrics. Black-box membership inference could allow for the detection of exposure, purely based on model characteristics. However, current model-only membership inference approaches are not reliable enough to assist in our evaluation~\cite{meeus2025sok, dubinski2023towards}.
 
 Finally, the metrics discussed in RQ1 and RQ2 might offer practical utility for developers by helping rank and filter multiple code completion candidates to select the most reliable option. Furthermore, metrics like the Gini coefficient can function as a form of membership inference, allowing developers to identify, and decide what to do with, code that has been memorised directly from the training data, without access to the training corpus.
 
 \section{Conclusion}
-In this paper, we explored whether code LLMs ``see, then do'' by propagating bugs from training data, hypothesising that exposure to buggy versus fixed code could drive memorisation and error regurgitation. Through an exposure-aware pipeline combining membership inference, likelihood metrics, and generation analysis on the SStuBs benchmark, we empirically examined this across multiple models.
+In this chapter, we explored whether code LLMs ``see, then do'' by propagating bugs from training data, hypothesising that exposure to buggy versus fixed code could drive memorisation and error regurgitation. Through an exposure-aware pipeline combining membership inference, likelihood metrics, and generation analysis on the SStuBs benchmark, we empirically examined this across multiple models.
 
 Our results confirm that models do ``see, then do'' bugs: while many bug-fix pairs remain unseen and fixes are generally more exposed than bugs, models often prefer and generate buggy variants, especially when exposed to them. Some likelihood preferences lean toward fixes but can reverse under bug exposure, with effects varying by bug type.
 
 Our study underscores the need for exposure-aware evaluation in coding LLMs. The ``see, then do'' effect reveals that models internalise fixes as preferable in likelihood scores, yet frequently reproduce memorised bugs in generations. This discrepancy between knowledge and outputs has implications for tool reliability, leading us to advocate membership testing and diverse metrics to uncover memorisation biases. By controlling for exposure, researchers can better assess true generalisation, mitigate error propagation, and promote safer software development.
-
-% \begin{acks}
-% \end{acks}
-
-% \newpage
-% \bibliographystyle{ACM-Reference-Format}
-% \bibliography{references.bib}
-% \end{document}

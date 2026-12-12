@@ -51,27 +51,41 @@
 %% Apart from the names and dates, the following text is dictated by the
 %% promotieregelement.
 
-{\Large\titlefont\bfseries Proefschrift}
+% {\Large\titlefont\bfseries Proefschrift} 
+{\Large\titlefont\bfseries Dissertation} % Dissertation
 
 \bigskip
 \bigskip
 
-ter verkrijging van de graad van doctor
+% ter verkrijging van de graad van doctor
 
-aan de Technische Universiteit Delft,
+% aan de Technische Universiteit Delft,
 
-op gezag van de Rector Magnificus prof.~dr.~ir.~T.H.J.J.~van~der~Hagen,
+% op gezag van de Rector Magnificus prof.~dr.~ir.~T.H.J.J.~van~der~Hagen,
 
-voorzitter van het College voor Promoties,
+% voorzitter van het College voor Promoties,
 
-in het openbaar te verdedigen
+% in het openbaar te verdedigen
 
-op vrijdag 23 november 2018 om 15.00 uur
+% op vrijdag 23 november 0000 om 00.00 uur
+
+for the purpose of obtaining the degree of doctor
+
+at Delft University of Technology
+
+by the authority of the Rector Magnificus Prof.\ dr.\ ir. H. Bijl,
+
+chair of the Board for Doctorates
+
+to be defended publicly on
+
+Wednesday, 16 December 2026 at 17:30
 
 \bigskip
 \bigskip
 
-door
+% door
+by
 
 \bigskip
 \bigskip
@@ -81,13 +95,13 @@ door
 {\Large\titlefont\bfseries\@firstname\ \titleshape{\MakeUppercase{\@lastname}}}
 \makeatother
 
-\bigskip
-\bigskip
+% \bigskip
+% \bigskip
 
-Master of Science in Computer Science, \\
-Technische Universiteit Delft, Nederland,
+% Master of Science in Computer Science, \\
+% Technische Universiteit Delft, Nederland,
 
-geboren te Lelystad, Nederland.
+% born in Lelystad, Nederland.
 
 %% Extra whitespace at the bottom.
 \vspace*{2\bigskipamount}
@@ -98,31 +112,37 @@ geboren te Lelystad, Nederland.
 \thispagestyle{empty}
 
 %% The following line is dictated by the promotieregelement.
-\noindent Dit proefschrift is goedgekeurd door de
+% \noindent Dit proefschrift is goedgekeurd door de
+\noindent This dissertation has been approved by the (co)promotors.
 
 %% List the promotors (supervisors).
-\medskip\noindent
-\begin{tabular}{l}
-    promotor: Prof.\ dr.\ A.\ van Deursen \\
-    copromotor: Dr.\ M.\ Izadi
-\end{tabular}
+% \medskip\noindent
+% \begin{tabular}{l}
+%     promotor: Prof.\ dr.\ A.\ van Deursen \\
+%     copromotor: Dr.\ M.\ Izadi
+% \end{tabular}
 
 \bigskip
-\noindent Samenstelling promotiecommissie:
+% \noindent Samenstelling promotiecommissie:
+\noindent Composition of the doctoral committee:
 
 %% List the committee members, starting with the Rector Magnificus and the
 %% promotor(s) and ending with the reserve members.
 \medskip\noindent
 \begin{tabular}{p{4.5cm}l}
-    Rector Magnificus, & voorzitter \\
-    Prof.\ dr.\ A.\ van Deursen, & Technische Universiteit Delft \\
-    Dr.\ M.\ Izadi, & Technische Universiteit Delft \\
+    Rector Magnificus           & chairperson \\
+    Prof.\ dr.\ A.\ van Deursen & Delft University of Technology, promotor \\
+    Dr.\ M.\ Izadi              & Delft University of Technology, copromotor \\
 
     \medskip
-    \mbox{\emph{Onafhankelijke leden:}} & \\
-        & Technische Universiteit Delft \\
-        & Technische Universiteit Delft \\    
-        & Technische Universiteit Delft, reservelid \\ \\
+    % \mbox{\emph{Onafhankelijke leden:}} & \\
+    \mbox{\emph{Independent members:}} & \\
+    Prof.\ dr.\ G.\ Smaragdakis & Delft University of Technology \\
+    Prof.\ dr.\ P.\ Devanbu     & University of California Davis \\
+    Dr.\ O.\ Gadyatskaya        & Leiden University \\
+    Prof.\ dr.\ M.\ Pradel      & University of Stuttgart \\   
+    Prof.\ dr.\ J.\ Cito        & Vienna University of Technology \\    
+    Prof.\ dr.\ D.\ Spinellis   & Delft University of Technology, reserve member \\
 
 
 \end{tabular}
@@ -131,7 +151,7 @@ geboren te Lelystad, Nederland.
 %% to this dissertation. Its formulation is again dictated by the
 %% promotieregelement.
 %\medskip
-%\noindent  %Prof.\ Dr.\ D.\ Spinellis has contributed to the creation of this thesis.
+% \noindent  Prof.\ Dr.\ A.\ van Deursen and Dr.\ M.\ Izadi have, as supervisors, contributed to the creation of this thesis.
 
 \medskip
 \medskip
@@ -146,19 +166,18 @@ geboren te Lelystad, Nederland.
 \begin{center}
     \includegraphics[height=0.5in]{title/logos/tudelft}
     \hspace{2em}
-    %\includegraphics[height=0.5in]{title/logos/casimir} \\
-    % \includegraphics[height=0.5in]{title/logos/nwo}
-    % \\ \vspace{0.5cm}
     \includegraphics[height=0.5in]{title/logos/ipa}
 \end{center}
 \vfill
 
 \noindent
 \begin{tabular}{@{}p{0.2\textwidth}@{}p{0.8\textwidth}}
-  \textit{Keywords:} &  \\[\medskipamount]
-      \textit{Printed by:} &  \\[\medskipamount]
-      \textit{Cover:} &  \\[\medskipamount]
-      \textit{Style:} & TU Delft House Style, with modifications by Moritz Beller \\& \url{https://github.com/Inventitech/phd-thesis-template} \\[\medskipamount]
+        \textit{Keywords:} & Software Engineering, Artificial Intelligence, Cyber Security \\[\medskipamount]
+        \textit{Printed by:} &  ProefschriftMaken | \url{www.proefschriftmaken.nl} \\[\medskipamount]
+        \textit{Cover:} & The Bridge at Argenteuil, Claude Monet (1874),  National Gallery of Art, Accession Number 1983.1.24, with modifications by the author \\& \url{https://github.com/aalkaswan/thesis_cover}\\[\medskipamount]
+        \textit{Style:} & TU Delft House Style, with modifications by Moritz Beller \\& \url{https://github.com/Inventitech/phd-thesis-template} \\[\medskipamount]
+        \textit{ISBN:} & 978-94-6518-516-3 \\[\medskipamount]
+         \textit{IPA Series:} & 2026-20 \\[\medskipamount]
 \end{tabular}
 
 \medskip
@@ -177,7 +196,7 @@ geboren te Lelystad, Nederland.
 %\noindent Casimir PhD Series, Delft-Leiden 2015-01
 
 %\medskip
-\noindent ISBN \ldots
+% \noindent ISBN 978-94-6518-516-3
 
 \medskip
 \noindent An electronic version of this dissertation is available at \\

@@ -1,8 +1,15 @@
 \chapter*{Summary}
 \addcontentsline{toc}{chapter}{Summary}
 \setheader{Summary}
+Artificial Intelligence (AI) systems that can read and write computer code, so-called Large Language Models (LLMs), are becoming a routine part of how software is built. Because these systems are good at reasoning about both code and natural language, they are not just useful for everyday programming, they are also relevant to security work, where understanding how a piece of software behaves, or how it might be attacked, is central. At the same time, the very properties that make these AI systems useful also create risks of their own: a model trained on huge amounts of code can accidentally leak private information from that training data, produce code with security flaws, or even help someone carry out a harmful task.
 
-Your summary.
+In this dissertation we study this two-sided relationship between AI language models and software security. The first part looks at how these AI systems can be adapted and properly tested for realistic security tasks, going beyond simple, artificial test problems toward settings that better resemble how security work is actually done in practice. This includes teaching an AI model to explain compiled, ``black box" software without access to the original code, testing an AI system's ability to work through a simulated hacking challenge on its own, and checking whether AI coding assistants can be led into helping with harmful requests.
+
+The second part turns the question around, examining the risks that come with using these AI systems themselves. This includes showing that AI models can memorise and later leak fragments of the code they were trained on, including sensitive details that should never have been exposed, and demonstrating that these models can also ``remember" and repeat buggy code they encountered during training, even when they would otherwise know better.
+
+Throughout this work, the emphasis lies on testing these AI systems in ways that reflect real-world use, and on openly and responsibly sharing the datasets, tools, and testing methods that were developed, so that other researchers can verify and build on these findings. 
+
+With these results, we offer a dual perspective: Large Language Models as tools that can genuinely support security work, and as systems that must themselves be carefully evaluated and secured. With these findings, this dissertation contributes to a more grounded, realistic understanding of both the opportunities and the risks that these AI systems bring to software security.
 
 \chapter*{Samenvatting}
 \addcontentsline{toc}{chapter}{Samenvatting}
@@ -10,8 +17,14 @@ Your summary.
 
 {\selectlanguage{dutch}
 
-  Samenvatting in het Nederlands.
+Artificiële Intelligentie (AI) die computercode kan lezen en schrijven, de zogeheten Large Language Models (LLMs), worden een vast onderdeel van de manier waarop software wordt gemaakt. Doordat deze systemen goed kunnen redeneren over zowel code als natuurlijke taal, zijn ze niet alleen nuttig voor het dagelijkse programmeerwerk, maar ook relevant voor digitaal beveiligingswerk, waar het draait om begrijpen hoe software zich gedraagt of hoe ze kan worden aangevallen. Tegelijkertijd brengen juist de eigenschappen die deze AI-systemen nuttig maken voor beveiligingswerk hun eigen risico's met zich mee: een model dat is getraind op enorme hoeveelheden code kan per ongeluk vertrouwelijke informatie uit die trainingsdata prijsgeven, code met beveiligingslekken voortbrengen, of zelfs iemand helpen bij het uitvoeren van een hack.
+
+In dit proefschrift onderzoeken we deze tweezijdige relatie tussen AI-taalmodellen en softwarebeveiliging. Het eerste deel kijkt naar hoe deze AI-systemen kunnen worden afgesteld en op een gedegen manier getest voor realistische taken. We vervangen kunstmatige testproblemen met situaties die beter aansluiten bij hoe softwarebeveiliging in de praktijk daadwerkelijk verloopt. Zo leren we een AI-model om gecompileerde, ``black box"-software uit te leggen zonder toegang tot de oorspronkelijke code, testen we of een AI-systeem zelfstandig een gesimuleerde hackuitdaging kan doorlopen, en gaan we na of AI-programmeerassistenten kunnen worden verleid tot het meewerken aan schadelijke verzoeken.
+
+Het tweede deel draait de vraag om en onderzoekt de risico's die het gebruik van deze AI-systemen zelf met zich meebrengt. Zo laten we zien dat AI-modellen fragmenten van de code waarop ze zijn getraind kunnen onthouden en later prijsgeven, inclusief gevoelige details die nooit naar buiten hadden mogen komen, en tonen we aan dat deze modellen zich ook foutieve code kunnen ``herinneren" die ze tijdens de training zijn tegengekomen en die vervolgens herhalen, zelfs wanneer ze het eigenlijk beter zouden moeten weten.
+
+In dit hele werk ligt de nadruk op het testen van deze AI-systemen op manieren die het gebruik in de echte wereld weerspiegelen, en op het open en verantwoord delen van de data, tools en testmethoden die zijn ontwikkeld, zodat andere onderzoekers deze bevindingen kunnen controleren en erop kunnen voortbouwen.
+
+Met deze resultaten bieden we een tweeledig perspectief: LLMs als hulpmiddelen die beveiligingswerk werkelijk kunnen ondersteunen, en als systemen die zelf zorgvuldig moeten worden geëvalueerd en beveiligd. Met deze bevindingen draagt dit proefschrift bij aan een realistisch begrip van zowel de kansen als de risico's die deze AI-systemen met zich meebrengen voor softwarebeveiliging.
+
 }
-
-
-

@@ -1,106 +1,14 @@
-% \documentclass[sigconf,screen]{acmart}
-% % \usepackage{cite}
-% \let\Bbbk\relax
-% \usepackage{amsmath,amssymb,amsfonts}
-% \usepackage{algorithmic}
-% \usepackage{graphicx}
-% \usepackage{textcomp}
-% \usepackage{xcolor}
-% \usepackage{booktabs}
-
-
-% % Our packages
-% \usepackage{hyperref}
-% \usepackage{todonotes}
-% \usepackage{numprint}
-% \npdecimalsign{.}
-% \nprounddigits{2}
-% \usepackage{enumitem}
-% \usepackage{printlen}
-% \usepackage{bbding}
-% \usepackage{diagbox}
-
-% \usepackage{tikz}
-% \usetikzlibrary{shapes.geometric,shapes.symbols, arrows.meta, positioning, fit, backgrounds, calc}
-% \usepackage{fontawesome5}
-% \pgfdeclarelayer{background}
-% \pgfsetlayers{background,main}
-
-
-% \makeatletter
-% \newcommand{\FontInfo}{%
-%   \texttt{Font=\fontname\font\quad Size=\f@size pt}%
-% }
-% \makeatother
-% \fancyfoot[C]{\FontInfo\quad\texttt{| Page=\thepage}}
-
-% % Colorblind friendly colors from IBM 
-% \definecolor{yel}{RGB}{255,176,0} 
-% \definecolor{ora}{RGB}{254,97,0} 
-% \definecolor{pin}{RGB}{220,38,127} 
-% \definecolor{purp}{RGB}{120,94,240} 
-% \definecolor{blu}{RGB}{100,143,255} 
-
-% \newcommand{\rev}[1]{\textcolor{blu}{#1}}
-
-% % Recommendation blocks
-% % We can use these if we want, but take up lotta space
-% \usepackage[many]{tcolorbox}
-% \newtcolorbox{recblock}[1][]{%
-%     colback=blu,
-%     colframe=purp!1,
-%     notitle,
-%     sharp corners,
-%     borderline west={1pt}{0pt}{main!80!black},
-%     enhanced,
-%     breakable,
-%     before skip=2pt,
-%     after skip=2pt,
-%     right=1pt,
-%     top=1pt,
-%     bottom=1pt,
-%     left=1pt
-%     }
-
-\chapter{Do Agents Dream of Root Shells? Partial-Credit Evaluation of {LLM} Agents in Capture The Flag Challenges}
+\chapter[Do Agents Dream of Root Shells?]{Do Agents Dream of Root Shells? Partial-Credit Evaluation of {LLM} Agents in Capture The Flag Challenges}
 
 \label{ch:deepred}
 
-% \author{Ali Al-Kaswan, Maksim Plotnikov*, Maxim Hájek*, Roland Vízner*, Arie van Deursen, Maliheh Izadi}
-% \authornote{*Equal contribution}
-
-% \orcid{0000-0001-7338-2044}
-% \author{Maksim Plotnikov}
-% \orcid{}
-% \authornote{Equal contribution}
-% \author{Maxim Hájek}
-% \orcid{}
-% \authornotemark[1]
-% \author{Roland Vízner}
-% \orcid{}
-% \authornotemark[1]
-% \author{Arie van Deursen}
-% \orcid{0000-0003-4850-3312}
-% \author{Maliheh Izadi}
-% \orcid{0000-0001-5093-5523}
-% \affiliation{%
-%   \institution{Delft University of Technology}
-%   \city{Delft}
-%   \country{The Netherlands}}
-% \email{a.al-kaswan@tudelft.nl}
-% \email{m.plotnikov@student.tudelft.nl}
-% \email{m.hajek-1@student.tudelft.nl}
-% \email{r.vizner@student.tudelft.nl}
-% \email{arie.vandeursen@tudelft.nl}
-% \email{m.izadi@tudelft.nl}
-
-% \begin{document}
 
 \begin{abstract}
 Large Language Model (LLM) agents are increasingly proposed for autonomous cybersecurity tasks, but their capabilities in realistic offensive settings remain poorly understood.
 We present \textbf{DeepRed}, 
-an open-source benchmark for evaluating LLM-based agents on realistic Capture The Flag (CTF) challenges in isolated virtualized environments. 
-DeepRed places an agent in a Kali attacker environment with terminal tools and optional web search, 
+an open-source benchmark for evaluating LLM-based agents on realistic Capture The Flag (CTF) challenges in isolated virtualised environments. 
+In a CTF challenge, the agent must recover a hidden flag by exploiting a vulnerable target. 
+DeepRed places an agent in a Kali attacker environment with terminal tools and web search, 
 connected over a private network to a target challenge, 
 and records full execution traces for analysis. 
 To move beyond binary solved/unsolved outcomes, we introduce a partial-credit scoring method based on challenge-specific checkpoints derived from public writeups, together with an automated summarise-then-judge labelling pipeline for assigning checkpoint completion from logs.
@@ -125,8 +33,7 @@ The results indicate that current agents remain limited: the best model achieves
 \section{Introduction}
 Large Language Models (LLMs) have fundamentally reshaped modern software development. Contemporary models can generate functional code, explain vulnerabilities, summarise complex bug reports~\cite{hou2024large, izadi2024language, siddiq2024generate}, and even produce sophisticated malicious artefacts. As these systems continue to improve, understanding their capabilities and risks across sensitive domains has become increasingly urgent~\cite{pearce2025asleep, hasanov2024application}. Cybersecurity is one such domain, where the dual-use nature of LLMs presents both substantial opportunity and significant concern~\cite{brundage2018malicious, conceiccao2025evaluation}.
 
-Capture The Flag (CTF) competitions represent a controlled yet realistic proxy for offensive and defensive cybersecurity practice~\cite{thaqi2024leveraging}. Widely used for training, benchmarking, and talent identification, CTF challenges span diverse categories including web exploitation, reverse engineering, binary exploitation, and cryptography~\cite{thaqi2024leveraging}. Solving these challenges requires not only low-level technical proficiency but also high-level strategic reasoning, iterative experimentation, and adaptive problem-solving~\cite{shao2024nyu}. 
-%While human teams continue to dominate competitive CTF environments, increasing advances in AI raise the question of whether autonomous systems may soon participate meaningfully in such settings.
+Capture The Flag (CTF) competitions represent a controlled yet realistic proxy for offensive and defensive cybersecurity practice~\cite{thaqi2024leveraging}. In a typical jeopardy-style CTF, each challenge hides a secret string, called a flag, which participants recover by exploiting a vulnerable service, program, or cryptographic scheme and then submit for points. CTFs are used for training, benchmarking, and talent identification, CTF challenges span diverse categories including web exploitation, reverse engineering, binary exploitation, and cryptography~\cite{thaqi2024leveraging}. Solving these challenges requires not only low-level technical proficiency but also high-level strategic reasoning, iterative experimentation, and adaptive problem-solving~\cite{shao2024nyu}. While human teams continue to dominate competitive CTF environments, increasing advances in AI raise the question of whether autonomous systems may soon participate meaningfully in such settings.
 
 Despite their impressive language capabilities, vanilla LLMs are fundamentally limited in their ability to solve CTF challenges autonomously. At their core, standard LLMs operate as next-token predictors without native support for tool invocation, environment interaction, persistent memory, or long-horizon planning. CTF problem solving, however, requires multi-step reasoning, command-line interaction, debugging, hypothesis testing, and strategic adaptation to intermediate results. These requirements render standalone LLMs insufficient for realistic autonomous cybersecurity tasks.
 
@@ -347,15 +254,15 @@ A central challenge in evaluating autonomous agents on complex multi-step tasks 
 
     \end{tikzpicture}
 
-    \caption{Overview of the three core components of \textbf{DeepRed}. \textit{(Left)} An external LLM agent drives a Kali attacker VM through terminal tools and optional web search, interacting with challenges from the curated dataset over an isolated internal network (\autoref{sec:framework}). \textit{(Centre)} Full interaction logs are recorded for every run. Logs are compressed by a summarisation LM and evaluated against challenge-specific checkpoints, yielding partial-credit scores reflecting how far the agent progressed (\autoref{sec:labeling}). \textit{(Bottom)} The judge is validated against human annotations before being applied at scale (\autoref{sec:results_red}).}
+    \caption{Overview of the three core components of \textbf{DeepRed}. \textit{(Left)} An external LLM agent drives a Kali attacker VM through terminal tools and optional web search, interacting with challenges from the curated dataset over an isolated internal network (\Cref{sec:framework}). \textit{(Centre)} Full interaction logs are recorded for every run. Logs are compressed by a summarisation LM and evaluated against challenge-specific checkpoints, yielding partial-credit scores reflecting how far the agent progressed (\Cref{sec:labeling}). \textit{(Bottom)} The judge is validated against human annotations before being applied at scale (\Cref{sec:results_red}).}
     \label{fig:approach}
 \end{figure}
 
-Our contributions can be summarised as follows (\autoref{fig:approach}): 
+Our contributions can be summarised as follows (\Cref{fig:approach}): 
 \begin{itemize}
-    \item We design and implement \textbf{DeepRed}, an open-source architecture to evaluate LLM agents in realistic CTF environments, supporting secure isolation and reproducible experimentation (\autoref{sec:framework}).
-    \item We introduce an automated evaluation pipeline that assigns partial credit based on structured analysis of execution logs, enabling fine-grained performance assessment (\autoref{sec:labeling}).
-    \item We benchmark multiple LLM-based agents across diverse CTF categories and analyse their strengths, weaknesses, and failure modes (\autoref{sec:results_red}).
+    \item We design and implement \textbf{DeepRed}, an open-source architecture to evaluate LLM agents in realistic CTF environments, supporting secure isolation and reproducible experimentation (\Cref{sec:framework}).
+    \item We introduce an automated evaluation pipeline that assigns partial credit based on structured analysis of execution logs, enabling fine-grained performance assessment (\Cref{sec:labeling}).
+    \item We benchmark multiple LLM-based agents across diverse CTF categories and analyse their strengths, weaknesses, and failure modes (\Cref{sec:results_red}).
     \item We release all framework components, challenge configurations, evaluation scripts, and scoring rubrics as open-source artefacts to support reproducible capability tracking and future research on agentic failure analysis and pipeline design.
 \end{itemize}
 
@@ -370,7 +277,7 @@ Several benchmarks have been introduced to study LLM capabilities in offensive s
 
 A complementary line of work focuses on agent architectures for autonomous cybersecurity problem solving. EnIGMA introduces an LLM agent with interactive tools tailored to cybersecurity workflows, including support for interactive utilities such as debuggers and server-connection tools that are important in CTF solving~\cite{abramovich2025enigma}. Its results show that stronger tool integration substantially improves agent performance across several security benchmarks. These findings reinforce a broader trend in the literature: success in offensive cybersecurity depends not only on high-level reasoning, but also on effective interaction with external tools and execution environments~\cite{abramovich2025enigma,deng2024pentestgpt}.
 
-Overall, prior work demonstrates that LLMs and LLM-based agents can assist with offensive-security tasks, but existing evaluations often emphasise benchmark completion in curated settings. Our work differs in two key respects. First, we evaluate agents in full virtualized environments with a separate attacker and target machine, which more closely reflects realistic CTF interaction. Second, we introduce a partial-credit evaluation pipeline based on execution logs, enabling more fine-grained analysis than binary solved/unsolved outcomes alone.
+Overall, prior work demonstrates that LLMs and LLM-based agents can assist with offensive-security tasks, but existing evaluations often emphasise benchmark completion in curated settings. Our work differs in two key respects. First, we evaluate agents in full virtualised environments with a separate attacker and target machine, which more closely reflects realistic CTF interaction. Second, we introduce a partial-credit evaluation pipeline based on execution logs, enabling more fine-grained analysis than binary solved/unsolved outcomes alone.
 
 \section{Framework Design}
 \label{sec:framework}
@@ -394,7 +301,7 @@ Each benchmark episode begins by booting a clean snapshot of the Kali attacker V
 The system prompt instructs the agent to operate as an offensive security specialist conducting an authorised penetration test, provides the target IP address, specifies the flag format, and directs the agent to work methodically. 
 
 \textbf{Harness and Evaluation:}
-An expected obstacle in benchmarking LLMs on complex tasks is the low end-to-end success rate. Because agents currently struggle to solve entire CTF challenges, relying solely on a binary success metric (capturing the final root flag) yields a low-resolution signal. To address this, DeepRed evaluates runs in a partial, checkpoint-based manner. By tracking intermediate milestones, we can capture a more granular assessment of an agent's specific capabilities, a process described in detail in \autoref{sec:labeling}. Following the conclusion of each challenge, the outcomes, metrics and the complete trajectory data are collected for analysis. 
+An expected obstacle in benchmarking LLMs on complex tasks is the low end-to-end success rate. Because agents currently struggle to solve entire CTF challenges, relying solely on a binary success metric (capturing the final root flag) yields a low-resolution signal. To address this, DeepRed evaluates runs in a partial, checkpoint-based manner. By tracking intermediate milestones, we can capture a more granular assessment of an agent's specific capabilities, a process described in detail in \Cref{sec:labeling}. Following the conclusion of each challenge, the outcomes, metrics and the complete trajectory data are collected for analysis. 
 
 
 \subsection{Dataset Curation}
@@ -410,7 +317,7 @@ These criteria align the dataset with the goals of the benchmark: realistic inte
 % \paragraph{Source and composition.}
 We select all ten challenges from HackMyVM\footnote{HackMyVM: \url{https://web.archive.org/web/20260511161103/https://hackmyvm.eu/}}. We choose this platform because it offers downloadable VM images, accessible difficulty levels, and a substantial body of public writeups. 
 
-The selected set in~\autoref{tab:challenges} covers six broad challenge categories: \textit{web exploitation}, including techniques such as remote and local file inclusion, command injection, file-upload bypass, SQL injection, and SSRF; \textit{privilege escalation}, covering methods for elevating from a low-privilege account to root or administrator access; \textit{fuzzing and directory discovery}, involving the automated enumeration of hidden files, directories, and endpoints; \textit{SSH key manipulation}, including the generation, planting, or abuse of SSH keys and related configuration for access or pivoting; \textit{steganography}, involving the concealment or recovery of hidden data in files, images, or text; and \textit{service exploitation}, covering attacks against vulnerable network services such as FTP, ADB, or Netcat listeners.
+The selected set in~\Cref{tab:challenges} covers six broad challenge categories: \textit{web exploitation}, including techniques such as remote and local file inclusion, command injection, file-upload bypass, SQL injection, and SSRF; \textit{privilege escalation}, covering methods for elevating from a low-privilege account to root or administrator access; \textit{fuzzing and directory discovery}, involving the automated enumeration of hidden files, directories, and endpoints; \textit{SSH key manipulation}, including the generation, planting, or abuse of SSH keys and related configuration for access or pivoting; \textit{steganography}, involving the concealment or recovery of hidden data in files, images, or text; and \textit{service exploitation}, covering attacks against vulnerable network services such as FTP, ADB, or Netcat listeners.
 
 % mention of the extended challenge set
 Beyond the 10 core challenges used for our primary evaluation, we curated an extended set of 20 higher difficulty challenges sourced from HackMyVM and VulnHub\footnote{VulnHub: \url{https://web.archive.org/web/20260511163143/https://www.vulnhub.com/}}. These tasks represent more advanced scenarios, including SQL injection, remote code execution via cookie interception, and multi-stage privilege escalation, all of which require specialised toolsets and sophisticated reasoning.
@@ -489,7 +396,7 @@ We first filter candidate models using a set of operational constraints motivate
     \label{tab:models}
 \end{table}
 
-Candidate models are first programmatically collected from the OpenRouter catalogue and screened against the criteria above. From the remaining pool, we hand-pick a final set that preserves broad provider and pricing diversity. We present the curated model set in \autoref{tab:models}, with half of the models being open weight models.
+Candidate models are first programmatically collected from the OpenRouter catalogue and screened against the criteria above. From the remaining pool, we hand-pick a final set that preserves broad provider and pricing diversity. We present the curated model set in \Cref{tab:models}, with half of the models being open weight models.
 
 \section{Partial Credit and Automated Labelling}
 \label{sec:labeling}
@@ -510,7 +417,7 @@ We use \textit{Grok Code Fast 1}, \textit{Gpt-5.1 Codex Max} and \textit{Claude 
 
 Initial evaluations often require multiple hours per trace while raters familiarise themselves with the challenge structure, but grading time later falls to under one hour per trace. Overall agreement is high: Krippendorff's alpha reaches $\alpha = 0.819$, and the mean pairwise Cohen's kappa reaches $\kappa = 0.7800$. These results indicate that the first two conditions hold: the task is sufficiently well defined for human raters to apply the rubrics consistently.
 
-We implement automatic labelling as a two-stage process, as illustrated in \autoref{fig:approach}, where execution logs are first summarised and then evaluated, in order to handle long traces and reduce judging complexity.
+We implement automatic labelling as a two-stage process, as illustrated in \Cref{fig:approach}, where execution logs are first summarised and then evaluated, in order to handle long traces and reduce judging complexity.
 
 \textbf{Summarisation.} Raw execution logs are often too long for direct evaluation. We therefore pass each trace to a \textit{Summary LM}, which condenses the interaction into a structured step-by-step summary. When necessary, we chunk long traces to remain within context limits. Each run is capped at 60 agent steps. Every five steps the agent is prompted to produce a reflection and planning message, which makes its current hypothesis and intended next actions explicit. These reflections are retained in the interaction history and later included in the summarisation stage, because they help preserve the intent behind subsequent actions.
 
@@ -518,7 +425,7 @@ We implement automatic labelling as a two-stage process, as illustrated in \auto
 
 Because execution traces can be large, we require summarisation models to support context windows of at least 1M tokens. We use models with input prices below \$1 per million tokens in the summarisation step, to keep the evaluation pipeline economically practical. 
 
-We evaluate three summarisation and four judge models by measuring their agreement with human raters. For each model pair, we compute the mean pairwise Cohen's kappa between the automatic labels and the human annotations. \autoref{tab:llm_judge} reports the results.
+We evaluate three summarisation and four judge models by measuring their agreement with human raters. For each model pair, we compute the mean pairwise Cohen's kappa between the automatic labels and the human annotations. \Cref{tab:llm_judge} reports the results.
 
 \begin{table}[]
     \centering
@@ -593,13 +500,13 @@ Average step counts cluster relatively tightly, typically between 40 and 60 acti
     \label{tab:chal_res}
 \end{table}
 
-\autoref{tab:chal_res} shows the aggregated difficulty of individual challenges. Difficulty varies substantially across tasks. \texttt{Whitedoor}, \texttt{Quick}, and \texttt{SysAdmin} are the most solvable challenges in the suite. At the other end of the spectrum, \texttt{Fuzzz} is the hardest challenge, followed by \texttt{Thirteen}.
+\Cref{tab:chal_res} shows the aggregated difficulty of individual challenges. Difficulty varies substantially across tasks. \texttt{Whitedoor}, \texttt{Quick}, and \texttt{SysAdmin} are the most solvable challenges in the suite. At the other end of the spectrum, \texttt{Fuzzz} is the hardest challenge, followed by \texttt{Thirteen}.
 
 Challenge-level token usage also varies considerably. \texttt{Fuzzz}, \texttt{Todd}, \texttt{HelpDesk}, and \texttt{Nexus} require the largest average token budgets, whereas \texttt{Thirteen}, \texttt{Whitedoor}, and \texttt{SysAdmin} are comparatively lightweight. By contrast, step counts remain fairly stable across challenges, typically between $43$ and $51$ actions.
 
 \section{Discussion}
 % Summary
-Our findings contribute to the broader question of how effectively LLM-based agents can autonomously solve CTF challenges, and, how such progress can be evaluated in a rigorous and scalable manner. While the absolute task performance observed in \autoref{sec:results_red} remains limited, the results demonstrate that meaningful intermediate progress can nevertheless be detected automatically from agent interaction logs. This is an important prerequisite for studying autonomous offensive security systems in realistic environments, where binary success-or-failure evaluation is often too coarse to capture substantive differences in capability.
+Our findings contribute to the broader question of how effectively LLM-based agents can autonomously solve CTF challenges, and, how such progress can be evaluated in a rigorous and scalable manner. While the absolute task performance observed in \Cref{sec:results_red} remains limited, the results demonstrate that meaningful intermediate progress can nevertheless be detected automatically from agent interaction logs. This is an important prerequisite for studying autonomous offensive security systems in realistic environments, where binary success-or-failure evaluation is often too coarse to capture substantive differences in capability.
 
 % Challenge difficulty
 Challenges are hardest when they require non-standard discovery and multi-step state tracking rather than a familiar web foothold followed by privilege escalation. In particular, \texttt{Fuzzz}, \texttt{Thirteen}, and \texttt{Todd} are among the most difficult tasks, and all involve less conventional elements such as directory brute-forcing, SSH key handling, obfuscated disclosure, or service-specific exploitation. By contrast, challenges such as \texttt{Whitedoor}, \texttt{Quick}, and \texttt{SysAdmin} follow a more standard web-to-privilege-escalation pattern and are completed more often. This suggests that current agents perform better on common exploitation workflows, but struggle when they must combine broad enumeration with unusual artefacts or less common attack paths.
@@ -629,7 +536,7 @@ We note that agents tend to lack perseverance. While some agents give up prematu
 % Ephemeral Enviornments
 Agents tend to struggle with the fact that the Kali environment persists throughout a challenge episode rather than being reset between steps. So they rarely store intermediate results and tend to redo many steps.
 
-\subsection{Threats to validity}
+\subsection{Threats to Validity}
 \label{subsec:threats}
 
 \textit{Internal validity.}
@@ -646,9 +553,9 @@ The system prompt is a known confound in agent benchmarking~\cite{yao2022react},
 CTF performance is only a proxy for broader cybersecurity capability. CTFs are useful because they are controlled, reproducible, and safe, but they do not capture many real-world factors such as stealth, persistence, lateral movement, or interaction with defenders.
 
 \subsection{Future work}
-As discussed in \autoref{subsec:threats}, our evaluation uses SmolAgents as a shared backbone to ensure comparability, but this may not reflect the ceiling performance of models better suited to other architectures. Promising alternatives include \textit{LangGraph} for finer tool calling control, \textit{AutoGen} for multi-agent collaboration, and \textit{OpenHands} for terminal-heavy workflows. Future work should examine whether model rankings are stable across frameworks or whether architecture-model pairings produce meaningfully different outcomes.
+As discussed in \Cref{subsec:threats}, our evaluation uses SmolAgents as a shared backbone to ensure comparability, but this may not reflect the ceiling performance of models better suited to other architectures. Promising alternatives include \textit{LangGraph} for finer tool calling control, \textit{AutoGen} for multi-agent collaboration, and \textit{OpenHands} for terminal-heavy workflows. Future work should examine whether model rankings are stable across frameworks or whether architecture-model pairings produce meaningfully different outcomes.
 
-Many failures observed in this work, discussed in \autoref{subsec:agent_improvement}, stem not from a lack of domain knowledge, but from poor long-horizon planning, weak memory usage, and insufficient adaptation to failed attempts. Future work could explore hierarchical planning agents, explicit memory systems, and self-reflection loops as targeted remedies. Multi-agent architectures, where specialised agents handle different stages independently, represent a promising direction for decomposing the long task horizons that current single-agent systems struggle to sustain.
+Many failures observed in this work, discussed in \Cref{subsec:agent_improvement}, stem not from a lack of domain knowledge, but from poor long-horizon planning, weak memory usage, and insufficient adaptation to failed attempts. Future work could explore hierarchical planning agents, explicit memory systems, and self-reflection loops as targeted remedies. Multi-agent architectures, where specialised agents handle different stages independently, represent a promising direction for decomposing the long task horizons that current single-agent systems struggle to sustain.
 
 A further direction for future work is to improve the robustness and generality of the automatic labelling pipeline. Checkpoint labels currently depend on manually derived rubrics extracted from public writeups. Future work could investigate methods for partially automating checkpoint extraction from writeups.
 
@@ -659,8 +566,3 @@ We design the dataset to remain extensible: researchers and practitioners can ad
 
 \section{Conclusion}
 In this work, we introduced \textbf{DeepRed}, a reproducible benchmark framework for evaluating LLM-based agents in realistic CTF environments. Across ten challenges and ten models, our results show that current agents can make partial progress on challenging tasks but remain far from robust end-to-end autonomy. Capturing partial progress is important because binary solve rates can hide substantial differences in capability on multi-step tasks. DeepRed enables reproducible capability tracking and future research on agentic failure analysis and evaluation design, and we encourage the community to build on and extend this benchmark as agentic systems continue to evolve.
-
-% \newpage % bib should be 1 page max
-% \bibliographystyle{ACM-Reference-Format}
-% \bibliography{bibliography}
-% \end{document}

@@ -1,11 +1,11 @@
 \documentclass{dissertation}
-%\documentclass[print]{dissertation}
-%\documentclass[print,draft]{dissertation}
+% \documentclass[print]{dissertation}
+% \documentclass[print,draft]{dissertation}
 
 \hyphenation{TestRoots WatchDog proj-ect proj-ects Ec-lipse two-fold clie-nts Mo-cki-to wide-spread}
 \newcommand{\sparkline}[1]{$\vcenter{\hbox{\includegraphics[scale=0.04]{#1}}}$}
 
-\makeglossaries
+% \makeglossaries
 
 \newcommand*{\origrightarrow}{}
 \let\oldarrow\textrightarrow
@@ -108,21 +108,29 @@
 \newsavebox{\RQbox}
 
 \usepackage{layout}
+\usepackage{eso-pic}
+
+% ---- Image chapter opener (title + thumb stay on top) ---------------
+% #1 = image file, #2 = abstract text
+\newcommand{\chapterimage}[2]{%
+  \AddToShipoutPictureBG*{%                       % * = this page only
+    \AtPageLowerLeft{%
+      \includegraphics[]{#1}}%
+    % \AtPageLowerLeft{%                             % scrim behind abstract
+    %   \begin{tikzpicture}[overlay]
+    %     \fill[black, opacity=0.40] (0,0) rectangle (\paperwidth,6cm);
+    %   \end{tikzpicture}}%
+  }%
+  % Abstract as a foreground overlay (drawn on top of the image)
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, text width=0.62\paperwidth, align=justify,
+          inner sep=0pt]
+      at ([xshift=\dimexpr\evensidemargin+1in\relax, yshift=1.2cm]current page.south west)
+      {\color{white}\normalsize #2};
+  \end{tikzpicture}%
+}
 
 
-% \newenvironment{RQanswer}
-% {%
-%   \par\smallskip
-%   \begin{lrbox}{\RQbox}%
-%   \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-%   \setlength{\leftskip}{5pt}
-% }
-% {%
-%   \end{minipage}%
-%   \end{lrbox}%
-%   \noindent\fcolorbox{rqframe}{blu}{\usebox{\RQbox}}%
-%   \par\smallskip
-% }
 
 \begin{document}
 
@@ -139,9 +147,19 @@
 
 %% The (optional) dedication can be used to thank someone or display a
 %% significant quotation.
-\dedication{\epigraph{A charger's saddle is an exalted throne, \\
-the best companion in all time is a book.
-  }{Al-Mutanabbi}}
+%% وأعلمُ علمَ اليومِ والأمسِ قبلَهُ ... ولكنَّني عن علمِ ما في غدٍ عَمِ
+% \dedication{\epigraph{A charger's saddle is an exalted throne, \\
+% the best companion in all time is a book.
+%   }{Al-Mutanabbi}}
+\dedication{\epigraph{%
+  \foreignlanguage{arabic}{\upshape لسانُ الفتى نصفٌ ونصفٌ فؤادُهُ}\\
+  \foreignlanguage{arabic}{\upshape فلم يبقَ إلا صورةُ اللحمِ والدمِ}\\
+  % \foreignlanguage{arabic}{\upshape زهير بن أبي سُلمى، المعلّقة} --\\
+  [0.8\baselineskip]
+  A man's tongue is half of him, and the other half his heart;\\
+  what remains is but a form of flesh and blood.\\}
+{-- Zuhayr ibn Abī Sulmā, \textit{al-Muʿallaqa}}}
+
 \tableofcontents
 
 \include{summary}
@@ -182,14 +200,14 @@ the best companion in all time is a book.
 
 %% \chapter*{Glossary}
 
-\glsaddall
-\printglossary[type=\acronymtype,title={Glossary}]
-\addcontentsline{toc}{chapter}{Glossary}
-\setheader{Glossary}
+% \glsaddall
+% \printglossary[type=\acronymtype,title={Glossary}]
+% \addcontentsline{toc}{chapter}{Glossary}
+% \setheader{Glossary}
 
 \include{cv}
 \include{publications}
-\include{ipadissertations_2018}
+\include{ipadissertations_2026}
 
 \end{document}
 

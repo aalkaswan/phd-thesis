@@ -20,7 +20,9 @@
 \RequirePackage{mathptmx}
 
 %% English is the default language, but Dutch is used for some sections.
-\RequirePackage[dutch,english]{babel}
+\RequirePackage[bidi=default,dutch,english]{babel}
+\babelprovide[import]{arabic}
+\babelfont[arabic]{rm}[Renderer=HarfBuzz,Scale=1.2]{Noto Sans Arabic}
 \RequirePackage{calc}
 \RequirePackage[nooneline,footnotesize]{caption}
 %\RequirePackage{chapterbib}
